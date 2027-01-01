@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>승부선·승부가격 확인 노트</title>
+<style>
+  :root {
+    --navy: #101e30;
+    --navy-2: #192d47;
+    --gold: #d4ae54;
+    --gold-soft: #f5ecd2;
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #16202e;
+    --muted: #5b6676;
+    --line: #e4e0d6;
+    --up: #d9382e;
+    --down: #1c64d9;
+    --rsi-core: #c4322b;
+    --rsi-low: #6d28d9;
+    --rsi-mid: #334155;
+    --rsi-hot: #b45309;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  header {
+    background: linear-gradient(155deg, #101e30 0%, #1d3554 100%);
+    color: #fff;
+    padding: 24px 20px 22px;
+    border-radius: 0 0 26px 26px;
+    margin: 0 -16px 18px;
+    box-shadow: 0 10px 24px rgba(16, 30, 48, 0.16);
+  }
+  .hdr-inner {
+    max-width: 688px;
+    margin: 0 auto;
+  }
+  .brand-line {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+  .meta-date {
+    margin-top: 8px;
+    font-size: 15px;
+    color: #c8d3e2;
+  }
+
+  .def-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .def-item {
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 13px 10px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(16, 30, 48, 0.05);
+  }
+  .def-main {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .def-eq { color: #b92b24; }
+  /* Search box */
+  .search-box {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .search-input {
+    width: 100%;
+    height: 58px;
+    border-radius: 16px;
+    border: 2px solid var(--navy);
+    background: #fff;
+    padding: 0 52px 0 18px;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+    font-family: inherit;
+    outline: none;
+    box-shadow: 0 4px 14px rgba(16, 30, 48, 0.06);
+  }
+  .search-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 16px 0 18px;
+    pointer-events: none;
+  }
+  .search-overlay.hidden { display: none; }
+  .overlay-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .overlay-hint {
+    font-size: clamp(13px, 3.6vw, 15px);
+    font-weight: 500;
+    color: #8c96a4;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 7px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+  }
+  .dropdown {
+    position: absolute;
+    left: 0; right: 0; top: 64px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 14px 32px rgba(16, 30, 48, 0.16);
+    z-index: 40;
+    max-height: 320px;
+    overflow-y: auto;
+    display: none;
+  }
+  .dd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    min-height: 52px;
+    border-bottom: 1px solid #f0ede6;
+    cursor: pointer;
+    gap: 10px;
+  }
+  .dd-item:last-child { border-bottom: 0; }
+  .dd-item:active { background: #f4f1ea; }
+  .dd-name { font-size: 18px; font-weight: 700; color: var(--ink); }
+  .dd-sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .dd-right { text-align: right; white-space: nowrap; }
+  .dd-rsi { font-size: 16px; font-weight: 800; }
+
+  /* Quick chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .chip {
+    border: 1.5px solid #d6d1c5;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 9px 15px;
+    min-height: 42px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .chip.alert {
+    border-color: #d97770;
+    background: #fff6f5;
+    color: #9e221b;
+  }
+  .chip.alert.active {
+    background: #b92b24;
+    border-color: #b92b24;
+    color: #fff;
+  }
+  .chip:active { transform: scale(0.97); }
+
+  /* Main card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 20px rgba(16, 30, 48, 0.05);
+  }
+  .stock-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid #f0ece3;
+  }
+  .stock-name {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .stock-code {
+    margin-top: 5px;
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .price-box { text-align: right; flex-shrink: 0; }
+  .price {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .chg {
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .flat { color: var(--muted); }
+
+  .status-banner {
+    margin-top: 16px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .status-core { background: #fdecec; color: #9c1f19; border: 2px solid #e05249; box-shadow: 0 3px 10px rgba(217, 56, 46, 0.14); }
+  .status-low { background: #f2ecfe; color: #5b21b6; border: 1.5px solid #d7c7fb; }
+  .status-near { background: #fff4c2; color: #7a4b00; border: 2px solid #e0a800; box-shadow: 0 3px 10px rgba(224, 168, 0, 0.16); }
+  .status-mid { background: #f1f4f8; color: #24364c; border: 1.5px solid #d9e1eb; }
+  .status-hot { background: #fff3e6; color: #9a4406; border: 1.5px solid #f2cba8; }
+
+  .metric.hl-near {
+    background: linear-gradient(180deg, #fff9d6 0%, #fff1a8 100%) !important;
+    border: 2px solid #e0a800 !important;
+    box-shadow: 0 4px 14px rgba(224, 168, 0, 0.18);
+  }
+  .metric.hl-price {
+    background: linear-gradient(180deg, #fff2f1 0%, #ffe1df 100%) !important;
+    border: 2px solid #d9382e !important;
+    box-shadow: 0 4px 14px rgba(217, 56, 46, 0.16);
+  }
+  .m-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .m-badge.near { background: #d99700; color: #fff; }
+  .m-badge.price { background: #c92a22; color: #fff; }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .metric {
+    background: #faf8f4;
+    border: 1px solid #ece7dc;
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .m-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .m-val {
+    margin-top: 6px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .m-sub {
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* Gauges */
+  .gauge-block { margin-top: 18px; }
+  .gauge-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .g-title { font-size: 17px; font-weight: 800; }
+  .g-num { font-size: 18px; font-weight: 800; }
+  .bar-track {
+    position: relative;
+    height: 18px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #e9e5dc;
+  }
+  .rsi-track {
+    background: linear-gradient(90deg,
+      #7c3aed 0%, #7c3aed 20%,
+      #d9382e 20%, #d9382e 24%,
+      #f59e0b 24%, #f59e0b 30%,
+      #64748b 30%, #64748b 70%,
+      #ea580c 70%, #ea580c 100%);
+  }
+  .dev-track {
+    background: linear-gradient(90deg, #1c64d9 0%, #94a3b8 45%, #d4ae54 50%, #94a3b8 55%, #d9382e 100%);
+  }
+  .bar-pin {
+    position: absolute;
+    top: -4px;
+    width: 6px;
+    height: 26px;
+    background: #101e30;
+    border: 2px solid #fff;
+    border-radius: 4px;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+  }
+  .bar-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* Captured list */
+  .sec-title {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sec-badge {
+    font-size: 14px;
+    font-weight: 700;
+    color: #9e221b;
+    background: #fdecec;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .cap-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 12px;
+    border: 1px solid #ece7dc;
+    border-radius: 14px;
+    margin-bottom: 8px;
+    background: #faf8f4;
+    cursor: pointer;
+    min-height: 60px;
+  }
+  .cap-row:last-child { margin-bottom: 0; }
+  .cap-row:active { transform: scale(0.99); background: #f1ede4; }
+  .cap-name { font-size: 19px; font-weight: 800; }
+  .cap-sub { font-size: 14px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+  .cap-right { text-align: right; }
+  .cap-rsi { font-size: 19px; font-weight: 800; color: #b92b24; }
+  .cap-dev { font-size: 14px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+
+  .chart-wrap {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1.5px solid #f0ece3;
+  }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .chart-legend {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .leg-dot {
+    display: inline-block;
+    width: 12px;
+    height: 3px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+  canvas.chart-canvas {
+    width: 100%;
+    display: block;
+    background: #fbfaf7;
+    border: 1px solid #ece7dc;
+    border-radius: 14px;
+  }
+  .notice {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    padding: 8px 6px 0;
+  }
+  .empty {
+    text-align: center;
+    padding: 24px 12px;
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  /* 소속 테마 */
+  .theme-wrap {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1.5px solid #f0ece3;
+  }
+  .theme-title {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .theme-unit {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .theme-ind {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #1e3a8a;
+    border: 1.5px solid #c7d2fe;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .theme-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .theme-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: #f8f6f1;
+    border: 1.5px solid #e2dcd0;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: 1.2;
+  }
+  .theme-chip.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+  .theme-peers {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #f8f6f1;
+    border: 1px solid #e6e0d4;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .theme-peer-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .theme-peer {
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #ddd6c7;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* 핵심 재무제표 (연간) */
+  .fin-wrap {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1.5px solid #f0ece3;
+  }
+  .fin-title {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .fin-unit {
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .fin-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    min-width: 0;
+  }
+  .fin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .fin-table th,
+  .fin-table td {
+    padding: 9px 1px;
+    text-align: right;
+    white-space: nowrap;
+    border-bottom: 1px solid #efeae0;
+    font-size: clamp(13px, 3.7vw, 15px);
+    line-height: 1.2;
+  }
+  .fin-table th {
+    font-weight: 800;
+    color: var(--muted);
+    font-size: clamp(12px, 3.4vw, 14px);
+    padding-bottom: 7px;
+  }
+  .fin-table th:first-child,
+  .fin-table td:first-child {
+    text-align: left;
+    font-weight: 800;
+    color: #24364c;
+    padding-right: 4px;
+  }
+  .fin-table th.fin-est { color: #9a4406; }
+  .fin-table td.fin-v { font-weight: 800; color: var(--ink); }
+  .fin-table td.fin-neg { color: var(--down); }
+  .fin-table td.fin-danger { color: var(--up); }
+  .fin-table td.fin-miss { color: #9aa3b0; font-weight: 700; }
+  .fin-table td.fin-long { font-size: 0.8em; letter-spacing: -0.02em; }
+  .fin-table tbody tr:last-child td { border-bottom: 0; }
+  .fin-note {
+    margin-top: 8px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .fin-empty-box {
+    text-align: center;
+    padding: 18px 8px 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hdr-inner">
+      <div class="brand-line">OBS 주식학교 · 승부시점 김승관멘토</div>
+      <h1>승부선·승부가격 확인 노트</h1>
+      <div class="meta-date" id="metaDate">데이터 불러오는 중...</div>
+    </div>
+  </header>
+
+  <div class="def-box">
+    <div class="def-item">
+      <div class="def-main">승부선 <span class="def-eq">= 1,000일선(지수)</span></div>
+    </div>
+    <div class="def-item">
+      <div class="def-main">승부가격 <span class="def-eq">= RSI 24 이하</span></div>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <input id="searchInput" class="search-input" type="text" placeholder="" autocomplete="off">
+    <div id="searchOverlay" class="search-overlay">
+      <span id="overlayName" class="overlay-name"></span>
+      <span class="overlay-hint">종목명 또는 코드 검색</span>
+    </div>
+    <button id="clearBtn" class="search-clear" type="button" aria-label="지우기">×</button>
+    <div id="dropdown" class="dropdown"></div>
+  </div>
+
+  <div id="resultCard" class="card"></div>
+
+  <div class="notice">
+    본 화면은 장 마감 종가(평일 오후 4시 10분 갱신) 기준<br>
+    1,000일 지수이동평균선(EMA)과 RSI 수치를 확인하는 공부·참고용 도구입니다.<br>
+    투자 권유 및 매수·매도 추천이 아닙니다.
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="c0.js"></script>
+<script src="c1.js"></script>
+<script src="c2.js"></script>
+<script src="fin.js"></script>
+<script src="themes.js"></script>
+<script>
+(function() {
+  const D = window.STOCK_DATA || { date: "", count: 0, stocks: [] };
+  const CHARTS = window.STOCK_CHARTS || {};
+  const TD = window.STOCK_THEMES || { updated: "", minCapEok: 5000, byCode: {}, themeStocks: {} };
+  const STOCK_BY_CODE = {};
+  for (const s of (D.stocks || [])) STOCK_BY_CODE[s[1]] = s;
+  const FIN = (window.STOCK_FIN && window.STOCK_FIN.codes) || {};
+  const stocks = D.stocks;
+
+  function fmtDate(s) {
+    if (!s || s.length !== 8) return s;
+    return `${s.slice(0,4)}.${s.slice(4,6)}.${s.slice(6,8)}`;
+  }
+  function fmtNum(n) { return Number(n).toLocaleString("ko-KR"); }
+  function fmtPct(n) {
+    const v = Number(n);
+    return (v > 0 ? "+" : "") + v.toFixed(2) + "%";
+  }
+  function chgClass(n) { return n > 0 ? "up" : (n < 0 ? "down" : "flat"); }
+
+  document.getElementById("metaDate").textContent =
+    `${fmtDate(D.date)} 장 마감 기준 · 총 ${fmtNum(D.count)}종목 (1,000일 미만·ETF 포함)`;
+
+  const byCode = new Map();
+  const byName = new Map();
+  for (const s of stocks) {
+    byCode.set(s[1], s);
+    byName.set(s[0], s);
+  }
+
+  const resultEl = document.getElementById("resultCard");
+  const searchInput = document.getElementById("searchInput");
+  const clearBtn = document.getElementById("clearBtn");
+  const dropdown = document.getElementById("dropdown");
+
+  let selectedCode = null;
+  try {
+    selectedCode = localStorage.getItem("seungbu_selected_code") || null;
+  } catch (e) {}
+
+  function rsiStatus(rsi, dev, hasLine, isEtf) {
+    if (isEtf) {
+      return { cls: "status-mid", text: "ETF · 현재가·등락률 표시 (승부선·RSI 미집계)" };
+    }
+    if (!hasLine) {
+      if (rsi != null && rsi <= 24) {
+        return { cls: "status-core", text: "상장 1,000일 미만 · 승부선 없음 · 승부가격 근접" };
+      }
+      if (rsi != null && rsi >= 70) {
+        return { cls: "status-hot", text: "상장 1,000일 미만 · 승부선 없음 · RSI 70 이상" };
+      }
+      return { cls: "status-mid", text: "상장 1,000일 미만 · 승부선 없음" };
+    }
+    const nearLine = Math.abs(dev) <= 15;
+    const nearPrice = rsi != null && rsi <= 24;
+    if (nearLine && nearPrice) {
+      return { cls: "status-core", text: "승부선 근접 · 승부가격 근접" };
+    }
+    if (nearPrice) {
+      return { cls: "status-core", text: "승부가격 근접" };
+    }
+    if (nearLine) {
+      return { cls: "status-near", text: "승부선 근접" };
+    }
+    const pos = dev < 0 ? "1,000일선(지수) 아래" : "1,000일선(지수) 위";
+    if (rsi != null && rsi >= 70) return { cls: "status-hot", text: `${pos} · RSI 70 이상 과열 구간` };
+    return { cls: "status-mid", text: `${pos} · 일반 구간` };
+  }
+
+  // ---- 핵심 재무제표 (연간) ----
+  const FIN_ROWS = [
+    { key: "매출액", unit: "eok", idx: 0 },
+    { key: "영업이익", unit: "eok", idx: 1 },
+    { key: "부채비율", unit: "pct", idx: 5 },
+    { key: "PBR", unit: "x", idx: 7 },
+    { key: "배당수익률", unit: "pct", idx: 8 },
+  ];
+
+  function isFinMissing(v) {
+    return v === null || v === undefined || v === "" || v === "-";
+  }
+
+  function fmtFinVal(v, unit) {
+    if (isFinMissing(v)) return "-";
+    const n = Number(v);
+    if (!isFinite(n)) return String(v);
+    if (unit === "eok") {
+      if (Math.abs(n) >= 10000) {
+        const jo = n / 10000;
+        const s = Math.abs(jo) >= 100 ? jo.toFixed(1) : jo.toFixed(2);
+        return s + "조";
+      }
+      return Math.round(n).toLocaleString("ko-KR");
+    }
+    if (unit === "pct") {
+      if (Math.abs(n) >= 1000) return Math.round(n).toLocaleString("ko-KR") + "%";
+      return n.toFixed(2) + "%";
+    }
+    if (Math.abs(n) >= 1000) return Math.round(n).toLocaleString("ko-KR") + "배";
+    return n.toFixed(2) + "배";
+  }
+
+  function finValClass(v, rowIdx) {
+    if (isFinMissing(v)) return "fin-miss";
+    const n = Number(v);
+    if (!isFinite(n)) return "";
+    if (rowIdx === 5 && n >= 200) return "fin-danger";      // 부채비율 200% 이상
+    if (n < 0) return "fin-neg";                              // 적자·음수
+    return "";
+  }
+
+  function finCardHtml(code, isEtf) {
+    const head = `
+      <div class="fin-wrap">
+        <div class="fin-title">핵심 재무제표 (연간)</div>
+        <div class="fin-unit">단위: 억원 · % · 배 (출처: 네이버 금융)</div>`;
+    if (isEtf) {
+      return `${head}
+        <div class="fin-empty-box">ETF · 재무제표 미집계</div>
+      </div>`;
+    }
+    const rec = FIN[code];
+    if (!rec || !rec[0] || !rec[0].length || !rec[1] || !rec[1].length) {
+      return `${head}
+        <div class="fin-empty-box">재무 데이터 없음</div>
+      </div>`;
+    }
+    const startIdx = Math.max(0, rec[0].length - 3);
+    const years = rec[0].slice(startIdx);
+    const cols = rec[1].slice(startIdx);
+    const headCells = years.map(y => {
+      const est = String(y).indexOf("(E)") >= 0;
+      return `<th class="${est ? "fin-est" : ""}">${y}</th>`;
+    }).join("");
+    let rowsHtml = "";
+    for (let i = 0; i < FIN_ROWS.length; i++) {
+      const fr = FIN_ROWS[i];
+      const r = fr.idx;
+      let cells = "";
+      for (let c = 0; c < cols.length; c++) {
+        const v = cols[c] ? cols[c][r] : null;
+        const cls = finValClass(v, r);
+        const txt = fmtFinVal(v, fr.unit);
+        const longCls = txt.length > 8 ? " fin-long" : "";
+        cells += `<td class="fin-v ${cls}${longCls}">${txt}</td>`;
+      }
+      rowsHtml += `<tr><td>${fr.key}</td>${cells}</tr>`;
+    }
+    return `${head}
+      <div class="fin-scroll">
+        <table class="fin-table">
+          <thead><tr><th>구분</th>${headCells}</tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+      <div class="fin-note">E = 증권사 컨센서스(추정) · 1조 = 10,000억원<br>배당수익률은 최근 주당배당금 ÷ 현재가 기준 참고치</div>
+    </div>`;
+  }
+
+  // ---- 소속 테마 ----
+  let activeThemeName = "";
+  function themeCardHtml(code, isEtf) {
+    const head = `
+      <div class="theme-wrap">
+        <div class="theme-title">소속 테마</div>
+        <div class="theme-unit">시총 ${TD.minCapEok ? (TD.minCapEok.toLocaleString() + "억 이상") : "주요 종목"} 기준 · 기준 ${TD.updated || "-"}</div>`;
+    if (isEtf) {
+      return `${head}<div class="fin-empty-box">ETF · 소속 테마 미집계</div></div>`;
+    }
+    const rec = (TD.byCode || {})[code];
+    if (!rec || ((!rec[0]) && (!rec[1] || !rec[1].length))) {
+      return `${head}<div class="fin-empty-box">소속 테마 정보 없음 (시총 5,000억 미만 또는 미분류)</div></div>`;
+    }
+    const ind = rec[0] || "";
+    const tlist = (rec[1] || []).slice(0, 5);
+    const indHtml = ind ? `<div class="theme-ind">업종 · ${ind}</div>` : "";
+    const chipsHtml = tlist.length
+      ? `<div class="theme-chips">${tlist.map(t => `<button type="button" class="theme-chip${activeThemeName === t ? " active" : ""}" data-theme="${String(t).replace(/"/g, "&quot;")}">${t}</button>`).join("")}</div>`
+      : `<div class="fin-empty-box">등록된 세부 테마 없음</div>`;
+    return `${head}${indHtml}${chipsHtml}<div id="themePeers"></div></div>`;
+  }
+
+  function bindThemeInteractions(currentStock) {
+    const btns = resultEl.querySelectorAll(".theme-chip");
+    const peersEl = document.getElementById("themePeers");
+    if (!btns.length || !peersEl) return;
+    function showPeers(tname) {
+      const codes = (TD.themeStocks || {})[tname] || [];
+      const peers = codes.filter(c => STOCK_BY_CODE[c]);
+      if (!peers.length) {
+        peersEl.innerHTML = "";
+        return;
+      }
+      peersEl.innerHTML = `<div class="theme-peers">
+        <div><b>${tname}</b> 소속 종목 (${peers.length}개) · 누르면 이동</div>
+        <div class="theme-peer-list">${peers.slice(0, 24).map(c => {
+          const ps = STOCK_BY_CODE[c];
+          const isMe = currentStock && c === currentStock[1];
+          return `<button type="button" class="theme-peer" data-code="${c}" style="${isMe ? 'background:#101e30;color:#fff;border-color:#101e30' : ''}">${ps[0]}</button>`;
+        }).join("")}</div>
+      </div>`;
+      peersEl.querySelectorAll(".theme-peer").forEach(pb => {
+        pb.addEventListener("click", () => {
+          const st = STOCK_BY_CODE[pb.getAttribute("data-code")];
+          if (st) selectStock(st);
+        });
+      });
+    }
+    btns.forEach(b => {
+      b.addEventListener("click", () => {
+        const t = b.getAttribute("data-theme");
+        if (activeThemeName === t) {
+          activeThemeName = "";
+          btns.forEach(x => x.classList.remove("active"));
+          peersEl.innerHTML = "";
+        } else {
+          activeThemeName = t;
+          btns.forEach(x => x.classList.toggle("active", x === b));
+          showPeers(t);
+        }
+      });
+    });
+  }
+
+  function renderChips() {}
+
+  function renderStock(s) {
+    if (!s) {
+      resultEl.innerHTML = `<div class="empty">위 검색창에서 종목명이나 코드를 눌러 확인해 보세요.</div>`;
+      return;
+    }
+    const [name, code, market, close, chg, sma, dev, rsi, vol] = s;
+    const isEtf = market === "ETF";
+    const hasLine = !isEtf && sma > 0 && dev !== null && dev !== undefined;
+    const hasRsi = !isEtf && rsi !== null && rsi !== undefined;
+    const nearLine = hasLine && Math.abs(dev) <= 15;
+    const nearPrice = hasRsi && rsi <= 24;
+    const st = rsiStatus(rsi, dev, hasLine, isEtf);
+    const rsiPct = hasRsi ? Math.max(2, Math.min(98, rsi)) : 0;
+    const devPct = hasLine ? Math.max(2, Math.min(98, 50 + dev)) : 50;
+
+    const lineMetricHtml = hasLine
+      ? `<div class="metric ${nearLine ? 'hl-near' : ''}" style="text-align:center;padding:18px 12px">
+          <div class="m-label">1,000일선(지수) 이격도</div>
+          <div class="m-val ${chgClass(dev)}" style="font-size:32px;margin-top:8px">${fmtPct(dev)}</div>
+          <div class="m-sub flat" style="font-size:15px;margin-top:6px">1,000일선(지수) ${fmtNum(sma)}원</div>
+          ${nearLine ? '<div class="m-badge near">승부선 근접</div>' : ''}
+        </div>`
+      : `<div class="metric" style="text-align:center;padding:18px 12px">
+          <div class="m-label">승부선 (1,000일선)</div>
+          <div class="m-val flat" style="font-size:17px;line-height:1.4;margin-top:10px">${isEtf ? "ETF · 승부선 미집계" : "상장 1,000일 미만이라<br>승부선 없음"}</div>
+        </div>`;
+
+    const rsiMetricHtml = hasRsi
+      ? `<div class="metric ${nearPrice ? 'hl-price' : ''}" style="text-align:center;padding:18px 12px">
+          <div class="m-label">RSI</div>
+          <div class="m-val" style="font-size:38px;margin-top:10px;color:${nearPrice ? '#b92b24' : (rsi >= 70 ? '#b45309' : '#101e30')}">${rsi.toFixed(2)}</div>
+          ${nearPrice ? '<div class="m-badge price">승부가격 근접</div>' : ''}
+        </div>`
+      : `<div class="metric" style="text-align:center;padding:18px 12px">
+          <div class="m-label">RSI</div>
+          <div class="m-val flat" style="font-size:20px;margin-top:14px">${isEtf ? "미집계" : "-"}</div>
+        </div>`;
+
+    const chartAndGaugesHtml = isEtf
+      ? `<div class="empty" style="margin-top:14px;padding:16px">ETF는 현재가·등락률만 표시해요. (거래량 ${fmtNum(vol)}주)</div>`
+      : `<div class="chart-wrap">
+        <div class="chart-head">
+          <span>일봉 차트 (최근 120거래일 · 약 6개월)</span>
+          <span class="chart-legend">
+            ${hasLine ? '<span><i class="leg-dot" style="background:#111827"></i>1,000일선(지수)</span>' : '<span>승부선 없음</span>'}
+            <span style="color:#b92b24;font-weight:800">▲ RSI 24↓</span>
+          </span>
+        </div>
+        <canvas id="candleCanvas" class="chart-canvas" height="220"></canvas>
+        <div class="chart-head" style="margin-top:12px;margin-bottom:6px">
+          <span>RSI 흐름</span>
+          <span class="chart-legend">
+            <span style="color:#b92b24">점선 24 · 20</span>
+          </span>
+        </div>
+        <canvas id="rsiCanvas" class="chart-canvas" height="120"></canvas>
+      </div>
+
+      ${hasRsi ? `<div class="gauge-block">
+        <div class="gauge-top">
+          <span class="g-title">RSI 위치</span>
+          <span class="g-num">${rsi.toFixed(2)}</span>
+        </div>
+        <div style="position:relative">
+          <div class="bar-track rsi-track"></div>
+          <div class="bar-pin" style="left:${rsiPct}%"></div>
+        </div>
+        <div class="bar-scale">
+          <span>0</span><span>20</span><span>24</span><span>30</span><span>50</span><span>70</span><span>100</span>
+        </div>
+      </div>` : ""}
+
+      ${hasLine ? `<div class="gauge-block">
+        <div class="gauge-top">
+          <span class="g-title">1,000일선(지수) 대비 이격도</span>
+          <span class="g-num ${chgClass(dev)}">${fmtPct(dev)}</span>
+        </div>
+        <div style="position:relative">
+          <div class="bar-track dev-track"></div>
+          <div class="bar-pin" style="left:${devPct}%"></div>
+        </div>
+        <div class="bar-scale">
+          <span>-50%</span><span>-25%</span><span>0% (지수 1,000일선)</span><span>+25%</span><span>+50%</span>
+        </div>
+      </div>` : ""}`;
+
+    resultEl.innerHTML = `
+      <div class="stock-head">
+        <div>
+          <div class="stock-name">${name}</div>
+          <div class="stock-code">${code} · ${market}</div>
+        </div>
+        <div class="price-box">
+          <div class="price">${fmtNum(close)}원</div>
+          <div class="chg ${chgClass(chg)}">${fmtPct(chg)}</div>
+        </div>
+      </div>
+
+      <div class="status-banner ${st.cls}">${st.text}</div>
+
+      <div class="metrics">
+        ${lineMetricHtml}
+        ${rsiMetricHtml}
+      </div>
+
+      ${chartAndGaugesHtml}
+      ${finCardHtml(code, isEtf)}
+      ${themeCardHtml(code, isEtf)}
+    `;
+    activeThemeName = "";
+    bindThemeInteractions(s);
+    if (!isEtf) drawCharts(code);
+  }
+
+  function drawCharts(code) {
+    const arr = CHARTS[code];
+    const c1 = document.getElementById("candleCanvas");
+    const c2 = document.getElementById("rsiCanvas");
+    if (!arr || !arr.length || !c1 || !c2) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = c1.parentElement.clientWidth || 320;
+
+    // 1. Daily Candlestick + EMA 1,000
+    const H1 = 220;
+    c1.width = W * dpr;
+    c1.height = H1 * dpr;
+    c1.style.height = H1 + "px";
+    const ctx = c1.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const padL = 8, padR = 56, padT = 14, padB = 24;
+    const plotW = W - padL - padR;
+    const plotH = H1 - padT - padB;
+
+    let minP = Infinity, maxP = -Infinity;
+    for (const r of arr) {
+      minP = Math.min(minP, r[3]);
+      maxP = Math.max(maxP, r[2]);
+      if (r[5] !== null && r[5] !== undefined && r[5] > 0) {
+        minP = Math.min(minP, r[5]);
+        maxP = Math.max(maxP, r[5]);
+      }
+    }
+    // Find RSI <= 24 entry indices (first day crossing down to <= 24)
+    const rsiEntryIdxs = [];
+    for (let i = 0; i < arr.length; i++) {
+      const rNow = arr[i][6];
+      if (rNow === null || rNow === undefined) continue;
+      const rPrev = i > 0 ? arr[i - 1][6] : null;
+      if (rNow <= 24 && (rPrev === null || rPrev === undefined || rPrev > 24)) {
+        rsiEntryIdxs.push(i);
+      }
+    }
+
+    if (minP === maxP) { minP *= 0.98; maxP *= 1.02; }
+    const span = (maxP - minP) || 1;
+    minP -= span * (rsiEntryIdxs.length ? 0.13 : 0.06);
+    maxP += span * 0.06;
+    const yOf = p => padT + (maxP - p) / (maxP - minP) * plotH;
+
+    // Grid lines
+    ctx.strokeStyle = "#e8e3d9";
+    ctx.lineWidth = 1;
+    ctx.font = "600 11px Pretendard, sans-serif";
+    ctx.fillStyle = "#64748b";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    for (let g = 0; g <= 3; g++) {
+      const p = maxP - (maxP - minP) * (g / 3);
+      const y = yOf(p);
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(W - padR, y);
+      ctx.stroke();
+      ctx.fillText(Math.round(p).toLocaleString("ko-KR"), W - padR + 5, y);
+    }
+
+    const step = plotW / arr.length;
+    const bodyW = Math.max(1.6, Math.min(6, step * 0.64));
+
+    // Candles
+    for (let i = 0; i < arr.length; i++) {
+      const [mmdd, o, h, l, c] = arr[i];
+      const cx = padL + i * step + step / 2;
+      const isUp = c >= o;
+      const col = isUp ? "#d9382e" : "#1c64d9";
+      ctx.strokeStyle = col;
+      ctx.fillStyle = col;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(cx, yOf(h));
+      ctx.lineTo(cx, yOf(l));
+      ctx.stroke();
+      const top = yOf(Math.max(o, c));
+      const bot = yOf(Math.min(o, c));
+      ctx.fillRect(cx - bodyW / 2, top, bodyW, Math.max(1.5, bot - top));
+    }
+
+    // EMA 1,000 line (skip when < 1,000 trading days)
+    ctx.strokeStyle = "#111827";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    let emaStarted = false;
+    for (let i = 0; i < arr.length; i++) {
+      if (arr[i][5] === null || arr[i][5] === undefined || arr[i][5] <= 0) continue;
+      const cx = padL + i * step + step / 2;
+      const sy = yOf(arr[i][5]);
+      if (!emaStarted) { ctx.moveTo(cx, sy); emaStarted = true; }
+      else ctx.lineTo(cx, sy);
+    }
+    if (emaStarted) ctx.stroke();
+
+    // Red up-arrows below candle low on RSI <= 24 entry days
+    for (const idx of rsiEntryIdxs) {
+      const cx = padL + idx * step + step / 2;
+      const tipY = Math.min(H1 - padB - 14, yOf(arr[idx][3]) + 5);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx, tipY);
+      ctx.lineTo(cx - 5, tipY + 9);
+      ctx.lineTo(cx + 5, tipY + 9);
+      ctx.closePath();
+      ctx.fillStyle = "#d9382e";
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.fill();
+      // Arrow stem
+      ctx.beginPath();
+      ctx.moveTo(cx, tipY + 9);
+      ctx.lineTo(cx, tipY + 13);
+      ctx.strokeStyle = "#d9382e";
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Date ticks (first, mid, last)
+    ctx.fillStyle = "#64748b";
+    ctx.font = "600 11px Pretendard, sans-serif";
+    ctx.textBaseline = "top";
+    const idxs = [0, Math.floor((arr.length - 1) / 2), arr.length - 1];
+    idxs.forEach((idx, k) => {
+      const d = arr[idx][0];
+      const lbl = `${d.slice(0,2)}/${d.slice(2,4)}`;
+      const cx = padL + idx * step + step / 2;
+      ctx.textAlign = k === 0 ? "left" : (k === 2 ? "right" : "center");
+      ctx.fillText(lbl, cx, H1 - padB + 6);
+    });
+
+    // 2. RSI(14) sub-chart
+    const H2 = 120;
+    c2.width = W * dpr;
+    c2.height = H2 * dpr;
+    c2.style.height = H2 + "px";
+    const rctx = c2.getContext("2d");
+    rctx.scale(dpr, dpr);
+
+    const pT2 = 10, pB2 = 16;
+    const pH2 = H2 - pT2 - pB2;
+    const ryOf = v => pT2 + (100 - Math.max(0, Math.min(100, v))) / 100 * pH2;
+
+    // 20-24 subtle band
+    rctx.fillStyle = "rgba(217, 56, 46, 0.10)";
+    rctx.fillRect(padL, ryOf(24), plotW, ryOf(20) - ryOf(24));
+
+    const guides = [
+      { v: 70, c: "#cbd5e1", dash: [3, 3] },
+      { v: 50, c: "#e2e8f0", dash: [2, 3] },
+      { v: 24, c: "#d9382e", dash: [4, 3] },
+      { v: 20, c: "#7c3aed", dash: [4, 3] },
+    ];
+    rctx.font = "700 11px Pretendard, sans-serif";
+    rctx.textAlign = "left";
+    rctx.textBaseline = "middle";
+    for (const g of guides) {
+      const y = ryOf(g.v);
+      rctx.save();
+      rctx.strokeStyle = g.c;
+      rctx.setLineDash(g.dash);
+      rctx.lineWidth = 1.2;
+      rctx.beginPath();
+      rctx.moveTo(padL, y);
+      rctx.lineTo(W - padR, y);
+      rctx.stroke();
+      rctx.restore();
+      rctx.fillStyle = g.v <= 24 ? g.c : "#64748b";
+      rctx.fillText(String(g.v), W - padR + 6, y);
+    }
+
+    rctx.strokeStyle = "#101e30";
+    rctx.lineWidth = 2;
+    rctx.beginPath();
+    let rsiStarted = false;
+    for (let i = 0; i < arr.length; i++) {
+      if (arr[i][6] === null || arr[i][6] === undefined) continue;
+      const cx = padL + i * step + step / 2;
+      const ry = ryOf(arr[i][6]);
+      if (!rsiStarted) { rctx.moveTo(cx, ry); rsiStarted = true; }
+      else rctx.lineTo(cx, ry);
+    }
+    if (rsiStarted) rctx.stroke();
+
+    // Subtle red dots for all days with RSI <= 24
+    rctx.fillStyle = "#d9382e";
+    for (let i = 0; i < arr.length; i++) {
+      const rv = arr[i][6];
+      if (rv === null || rv === undefined || rv > 24) continue;
+      const cx = padL + i * step + step / 2;
+      rctx.beginPath();
+      rctx.arc(cx, ryOf(rv), 2.2, 0, Math.PI * 2);
+      rctx.fill();
+    }
+
+    // Down-arrow marker on RSI sub-chart for each RSI <= 24 entry day
+    for (const idx of rsiEntryIdxs) {
+      const rv = arr[idx][6];
+      const cx = padL + idx * step + step / 2;
+      const tipY = ryOf(rv) - 5;
+      rctx.save();
+      rctx.beginPath();
+      rctx.moveTo(cx, tipY);
+      rctx.lineTo(cx - 4.5, tipY - 8);
+      rctx.lineTo(cx + 4.5, tipY - 8);
+      rctx.closePath();
+      rctx.fillStyle = "#d9382e";
+      rctx.strokeStyle = "#ffffff";
+      rctx.lineWidth = 1.2;
+      rctx.stroke();
+      rctx.fill();
+      rctx.restore();
+    }
+
+    // Last point dot
+    const lx = padL + (arr.length - 1) * step + step / 2;
+    const lr = arr[arr.length - 1][6];
+    if (lr !== null && lr !== undefined) {
+      rctx.fillStyle = lr <= 24 ? "#d9382e" : "#101e30";
+      rctx.beginPath();
+      rctx.arc(lx, ryOf(lr), 4, 0, Math.PI * 2);
+      rctx.fill();
+    }
+  }
+
+  const searchOverlay = document.getElementById("searchOverlay");
+  const overlayName = document.getElementById("overlayName");
+
+  function syncOverlay() {
+    if (!searchOverlay) return;
+    const hide = document.activeElement === searchInput || searchInput.value.length > 0;
+    searchOverlay.classList.toggle("hidden", hide);
+  }
+
+  function selectStock(s, save = true) {
+    selectedCode = s[1];
+    if (save) {
+      try { localStorage.setItem("seungbu_selected_code", selectedCode); } catch (e) {}
+    }
+    dropdown.style.display = "none";
+    renderChips();
+    renderStock(s);
+    if (overlayName) overlayName.textContent = s[0];
+    searchInput.value = "";
+    searchInput.blur();
+    clearBtn.style.display = "none";
+    syncOverlay();
+  }
+
+  function showDropdown(q) {
+    const query = q.trim().toLowerCase();
+    const qNoSpace = query.replace(/\s+/g, "");
+    clearBtn.style.display = query ? "block" : "none";
+    if (!query) {
+      dropdown.style.display = "none";
+      return;
+    }
+    const matches = stocks
+      .filter(s => {
+        const nm = s[0].toLowerCase();
+        return nm.includes(query) || nm.replace(/\s+/g, "").includes(qNoSpace) || s[1].includes(query);
+      })
+      .sort((a, b) => {
+        const an = a[0].toLowerCase(), bn = b[0].toLowerCase();
+        const aExact = (an === query || a[1] === query) ? 0 : 1;
+        const bExact = (bn === query || b[1] === query) ? 0 : 1;
+        if (aExact !== bExact) return aExact - bExact;
+        const aStart = (an.startsWith(query) || a[1].startsWith(query)) ? 0 : 1;
+        const bStart = (bn.startsWith(query) || b[1].startsWith(query)) ? 0 : 1;
+        if (aStart !== bStart) return aStart - bStart;
+        const aEtf = a[2] === "ETF" ? 1 : 0;
+        const bEtf = b[2] === "ETF" ? 1 : 0;
+        if (aEtf !== bEtf) return aEtf - bEtf;
+        return an.localeCompare(bn, "ko");
+      })
+      .slice(0, 30);
+    if (!matches.length) {
+      dropdown.innerHTML = `<div class="empty" style="padding:16px">검색 결과가 없습니다.</div>`;
+      dropdown.style.display = "block";
+      return;
+    }
+    dropdown.innerHTML = "";
+    for (const s of matches) {
+      const isEtf = s[2] === "ETF";
+      const hasLine = !isEtf && s[5] > 0 && s[6] !== null && s[6] !== undefined;
+      const hasRsi = !isEtf && s[7] !== null && s[7] !== undefined;
+      const nearLine = hasLine && Math.abs(s[6]) <= 15;
+      const nearPrice = hasRsi && s[7] <= 24;
+      const rightTop = isEtf
+        ? `<div class="dd-rsi" style="color:#0b57d0">ETF</div>`
+        : (hasRsi ? `<div class="dd-rsi" style="color:${nearPrice ? '#b92b24' : '#334155'}">RSI ${s[7].toFixed(1)}${nearPrice ? ' · 승부가격' : ''}</div>` : `<div class="dd-rsi" style="color:#64748b">RSI -</div>`);
+      const rightBot = isEtf
+        ? `<div class="dd-sub">${fmtNum(s[3])}원</div>`
+        : (hasLine ? `<div class="dd-sub" style="${nearLine ? 'color:#9a6700;font-weight:800' : ''}">이격 ${fmtPct(s[6])}${nearLine ? ' · 승부선 근접' : ''}</div>` : `<div class="dd-sub">승부선 없음</div>`);
+      const row = document.createElement("div");
+      row.className = "dd-item";
+      if (nearPrice) row.style.background = "#fff4f3";
+      else if (nearLine) row.style.background = "#fffbe6";
+      row.innerHTML = `
+        <div>
+          <div class="dd-name">${s[0]}</div>
+          <div class="dd-sub">${s[1]} · ${s[2]} · ${fmtNum(s[3])}원</div>
+        </div>
+        <div class="dd-right">
+          ${rightTop}
+          ${rightBot}
+        </div>
+      `;
+      row.onclick = () => selectStock(s);
+      dropdown.appendChild(row);
+    }
+    dropdown.style.display = "block";
+  }
+
+  searchInput.addEventListener("input", () => {
+    syncOverlay();
+    showDropdown(searchInput.value);
+  });
+  searchInput.addEventListener("focus", () => {
+    syncOverlay();
+    if (searchInput.value.trim()) showDropdown(searchInput.value);
+  });
+  searchInput.addEventListener("blur", () => {
+    setTimeout(syncOverlay, 120);
+  });
+  searchInput.addEventListener("click", () => {
+    syncOverlay();
+    if (searchInput.value.trim()) showDropdown(searchInput.value);
+  });
+  clearBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    clearBtn.style.display = "none";
+    dropdown.style.display = "none";
+    syncOverlay();
+    searchInput.focus();
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".search-box")) dropdown.style.display = "none";
+  });
+
+  const initial = (selectedCode && byCode.get(selectedCode))
+    || byName.get("삼성전자")
+    || stocks[0];
+  if (initial) selectStock(initial, false);
+})();
+</script>
+</body>
+</html>

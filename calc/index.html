@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>분할매수 계산 노트</title>
+<style>
+  :root {
+    --navy: #101e30;
+    --gold: #c9a13f;
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #121821;
+    --muted: #5a6573;
+    --line: #e2ddd2;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  header.hero {
+    background: linear-gradient(145deg, #0d1a2c 0%, #19304f 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 16px 14px 0 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(16, 30, 48, 0.22);
+    border: 1.5px solid rgba(218, 178, 86, 0.45);
+    min-height: 132px;
+  }
+  header.hero::before {
+    content: "";
+    position: absolute;
+    right: -20px;
+    top: -30px;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(218, 178, 86, 0.22) 0%, rgba(218, 178, 86, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-left {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 16px;
+    min-width: 0;
+    flex: 1;
+    text-align: left;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: #f3d67d;
+    border: 1px solid rgba(218, 178, 86, 0.6);
+    background: rgba(218, 178, 86, 0.12);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 7px;
+    letter-spacing: -0.01em;
+  }
+  .hero-mentor {
+    font-size: 14px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 2px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+  }
+  .sub {
+    margin-top: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+  .hero-photo {
+    position: relative;
+    z-index: 1;
+    width: 108px;
+    height: 128px;
+    object-fit: cover;
+    object-position: top center;
+    flex-shrink: 0;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+  }
+
+  .search-wrap { position: relative; margin-bottom: 12px; }
+  .search-inp {
+    width: 100%;
+    height: 50px;
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    background: #fff;
+    padding: 0 42px 0 14px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    outline: none;
+  }
+  .search-inp::placeholder { color: #8c98a6; font-weight: 500; }
+  .search-clr {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: #eee9de;
+    color: var(--ink);
+    font-size: 18px;
+    display: none;
+    cursor: pointer;
+  }
+  .dd {
+    position: absolute;
+    left: 0; right: 0; top: 54px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 10px 26px rgba(16, 30, 48, 0.16);
+    max-height: 220px;
+    overflow-y: auto;
+    z-index: 30;
+    display: none;
+  }
+  .dd-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f2eee6;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .dd-item:last-child { border-bottom: 0; }
+  .dd-item:active { background: #f6f2e8; }
+  .dd-meta { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .dd-etf {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: #1d4ed8;
+    background: #dbeafe;
+    border-radius: 6px;
+    padding: 1px 6px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .dd-price { font-size: 16px; color: var(--navy); font-weight: 800; }
+  .picked-note {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #9a3412;
+    background: #fff7ed;
+    border-radius: 10px;
+    padding: 7px 10px;
+    display: none;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 15px;
+    box-shadow: 0 3px 12px rgba(16, 30, 48, 0.05);
+    margin-bottom: 12px;
+  }
+
+  .group-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .btn-clear-sec {
+    border: 1.5px solid #d5cfc3;
+    background: #f5f2eb;
+    color: #475569;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 7px 12px;
+    min-height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s, transform 0.08s;
+  }
+  .btn-clear-sec:active {
+    background: #e7e1d4;
+    transform: scale(0.97);
+  }
+  .mode-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.7fr;
+    background: #ece8de;
+    padding: 4px;
+    border-radius: 14px;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .mode-pill {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    height: 46px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 0 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .mode-pill.active {
+    background: #d9382e;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(217, 56, 46, 0.28);
+  }
+  .calc-hint {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    text-align: right;
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .inp-wrap { position: relative; }
+  .inp {
+    width: 100%;
+    height: 54px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    background: #fbfaf7;
+    padding: 0 34px 0 10px;
+    font-family: inherit;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--navy);
+    text-align: right;
+    outline: none;
+  }
+  .inp:focus {
+    border-color: var(--gold);
+    background: #fff;
+  }
+  .unit {
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .divider {
+    height: 1.5px;
+    background: #f0ece3;
+    margin: 14px 0;
+  }
+
+  .res-card {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 22px;
+    padding: 20px 16px 18px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(16, 30, 48, 0.2);
+    margin-bottom: 12px;
+  }
+  .res-label {
+    font-size: 17px;
+    font-weight: 700;
+    color: #e6c66d;
+  }
+  .res-big {
+    font-size: 42px;
+    font-weight: 900;
+    margin-top: 4px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .res-diff {
+    margin-top: 8px;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    color: #f1f5f9;
+  }
+  .res-diff.down { background: rgba(59, 130, 246, 0.34); color: #dbeafe; }
+  .res-diff.up { background: rgba(239, 68, 68, 0.32); color: #fee2e2; }
+  .res-grid {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .rg-k { font-size: 14px; font-weight: 600; color: #cbd5e1; }
+  .rg-v { font-size: 21px; font-weight: 800; color: #fff; margin-top: 3px; }
+  .rg-wide {
+    grid-column: span 2;
+    background: rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 12px 10px;
+    margin-top: 4px;
+  }
+  .rg-v.plus { color: #fca5a5; }
+  .rg-v.minus { color: #93c5fd; }
+
+  .need-box {
+    display: none;
+    margin-top: 14px;
+    background: linear-gradient(145deg, #101e30 0%, #1d3557 100%);
+    border: 2px solid #dab256;
+    border-radius: 18px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(16, 30, 48, 0.18);
+  }
+  .need-box.show { display: block; }
+  .need-k {
+    font-size: 16px;
+    font-weight: 800;
+    color: #f6db86;
+  }
+  .need-v {
+    margin-top: 6px;
+    font-size: 28px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .need-sub {
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+  #wrapTargetAvg label {
+    font-size: 16px;
+    font-weight: 900;
+    color: #b91c1c;
+    white-space: nowrap;
+  }
+  #targetAvg {
+    height: 58px;
+    font-size: 24px;
+    font-weight: 900;
+    color: #b91c1c;
+    background: #fff5f5;
+    border: 2.5px solid #d9382e;
+  }
+  #targetAvg:focus {
+    background: #ffffff;
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 3px rgba(217, 56, 46, 0.16);
+  }
+  #wrapTargetAvg .unit {
+    color: #b91c1c;
+    font-weight: 800;
+  }
+
+  .notice {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">승부시점 · OBS 주식학교</div>
+      <div class="hero-mentor">김승관 멘토</div>
+      <h1>분할매수 계산 노트</h1>
+      <div id="closeDateBadge" class="sub">숫자만 넣으면 내 평단가·수익률이 바로 나와요</div>
+    </div>
+    <img src="mentor.png" alt="김승관 멘토" class="hero-photo">
+  </header>
+
+  <div class="search-wrap">
+    <input id="stkSearch" class="search-inp" type="text" placeholder="종목 · ETF 검색 → 1주 가격 자동 입력 (예: 삼성전자, KODEX)" autocomplete="off">
+    <button id="stkClear" class="search-clr" type="button" aria-label="지우기">×</button>
+    <div id="stkDd" class="dd"></div>
+    <div id="pickedNote" class="picked-note"></div>
+  </div>
+
+  <div class="res-card">
+    <div class="res-label">내 평단가</div>
+    <div id="newAvg" class="res-big">40,000원</div>
+    <div id="avgDiff" class="res-diff down">기존보다 10,000원 낮아져요 (-20.0%)</div>
+    <div class="res-grid">
+      <div>
+        <div class="rg-k">총 수량</div>
+        <div id="totQty" class="rg-v">200주</div>
+      </div>
+      <div>
+        <div class="rg-k">총 금액</div>
+        <div id="totAmt" class="rg-v">8,000,000원</div>
+      </div>
+      <div class="rg-wide" id="nowReturnBox">
+        <div id="nowReturnLabel" class="rg-k">1주 가격 기준 수익률 · 평가손익</div>
+        <div id="nowReturn" class="rg-v minus">-40.0% (-2,000,000원)</div>
+        <div id="nowRemain" style="font-size:13px;font-weight:700;color:var(--sub,#5b6677);margin-top:4px;">남은 원금 3,000,000원</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="group-title">1. 보유 주식</div>
+    <div class="row-2">
+      <div class="field">
+        <label for="curPrice">기존 평단가</label>
+        <div class="inp-wrap">
+          <input id="curPrice" class="inp" inputmode="numeric" value="50,000" placeholder="0">
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="curQty">내 수량</label>
+        <div class="inp-wrap">
+          <input id="curQty" class="inp" inputmode="numeric" value="100" placeholder="0">
+          <span class="unit">주</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="group-title">
+      <span>2. 매수할 주식</span>
+      <button id="clearAddSec" class="btn-clear-sec" type="button">숫자 지우기</button>
+    </div>
+    <div class="mode-pills" role="tablist" aria-label="입력 기준">
+      <button id="modeQty" class="mode-pill active" type="button">수량</button>
+      <button id="modeAmt" class="mode-pill" type="button">금액</button>
+      <button id="modeTarget" class="mode-pill" type="button">낮추고 싶은 평단</button>
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label for="addPrice">추가 매수가</label>
+        <div class="inp-wrap">
+          <input id="addPrice" class="inp" inputmode="numeric" value="30,000" placeholder="0">
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field" id="wrapAddQty">
+        <label for="addQty">추가 수량</label>
+        <div class="inp-wrap">
+          <input id="addQty" class="inp" inputmode="numeric" value="0" placeholder="0">
+          <span class="unit">주</span>
+        </div>
+      </div>
+      <div class="field" id="wrapAddAmt" style="display:none">
+        <label for="addAmt">추가 금액</label>
+        <div class="inp-wrap">
+          <input id="addAmt" class="inp" inputmode="numeric" value="0" placeholder="0">
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field" id="wrapTargetAvg" style="display:none">
+        <label for="targetAvg">낮추고 싶은 평단</label>
+        <div class="inp-wrap">
+          <input id="targetAvg" class="inp" inputmode="numeric" value="35,000" placeholder="0">
+          <span class="unit">원</span>
+        </div>
+      </div>
+    </div>
+    <div id="addCalcHint" class="need-box">
+      <div class="need-k">추가 매수 수량</div>
+      <div id="amtQtyBig" class="need-v">0주 매수</div>
+      <div id="amtUsedSub" class="need-sub">0원 사용</div>
+    </div>
+
+    <div id="targetPriceWrap">
+      <div class="divider"></div>
+
+      <div class="group-title">3. 1주 가격</div>
+      <div class="field">
+        <div class="inp-wrap">
+          <input id="nowPrice" class="inp" inputmode="numeric" value="30,000" placeholder="0">
+          <span class="unit">원</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="needBox" class="need-box">
+      <div class="need-k">필요 추가 매수</div>
+      <div id="needQtyBig" class="need-v">300주 더 사면 돼요</div>
+      <div id="needAmtSub" class="need-sub">약 9,000,000원 필요</div>
+    </div>
+  </div>
+
+  <div class="notice">
+    수수료·세금을 뺀 단순 계산입니다 · 공부·참고용
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+  const SD = window.STOCK_DATA || { date: "", count: 0, stocks: [] };
+  const sDate = SD.date && SD.date.length === 8
+    ? `${SD.date.slice(0,4)}.${SD.date.slice(4,6)}.${SD.date.slice(6,8)}`
+    : "";
+  if (sDate) {
+    document.getElementById("closeDateBadge").textContent = `${sDate} 장 마감 종가 기준 (실시간 아님)`;
+  }
+
+  const parseNum = el => {
+    const raw = (el.value || "").replace(/[^0-9]/g, "");
+    return raw ? parseInt(raw, 10) : 0;
+  };
+  const fmt = n => Math.round(n).toLocaleString("ko-KR");
+  const attachComma = (el, onChange) => {
+    el.addEventListener("input", () => {
+      const n = parseNum(el);
+      el.value = n > 0 ? n.toLocaleString("ko-KR") : "";
+      onChange();
+    });
+  };
+
+  const curPrice = document.getElementById("curPrice");
+  const curQty = document.getElementById("curQty");
+  const addPrice = document.getElementById("addPrice");
+  const addQty = document.getElementById("addQty");
+  const addAmt = document.getElementById("addAmt");
+  const targetAvg = document.getElementById("targetAvg");
+  const nowPrice = document.getElementById("nowPrice");
+  const modeQty = document.getElementById("modeQty");
+  const modeAmt = document.getElementById("modeAmt");
+  const modeTarget = document.getElementById("modeTarget");
+  const wrapAddQty = document.getElementById("wrapAddQty");
+  const wrapAddAmt = document.getElementById("wrapAddAmt");
+  const wrapTargetAvg = document.getElementById("wrapTargetAvg");
+  const targetPriceWrap = document.getElementById("targetPriceWrap");
+  const needBox = document.getElementById("needBox");
+  const needQtyBig = document.getElementById("needQtyBig");
+  const needAmtSub = document.getElementById("needAmtSub");
+  const nowReturnBox = document.getElementById("nowReturnBox");
+  const addCalcHint = document.getElementById("addCalcHint");
+  const amtQtyBig = document.getElementById("amtQtyBig");
+  const amtUsedSub = document.getElementById("amtUsedSub");
+
+  let addMode = "qty"; // "qty" | "amt" | "target"
+
+  function setAddMode(mode) {
+    addMode = mode;
+    modeQty.classList.toggle("active", mode === "qty");
+    modeAmt.classList.toggle("active", mode === "amt");
+    modeTarget.classList.toggle("active", mode === "target");
+    wrapAddQty.style.display = mode === "qty" ? "" : "none";
+    wrapAddAmt.style.display = mode === "amt" ? "" : "none";
+    wrapTargetAvg.style.display = mode === "target" ? "" : "none";
+    targetPriceWrap.style.display = mode === "target" ? "none" : "";
+    needBox.classList.toggle("show", mode === "target");
+    nowReturnBox.style.display = mode === "target" ? "none" : "";
+    stkSearch.placeholder = "종목 · ETF 검색 → 1주 가격 자동 입력 (예: 삼성전자, KODEX)";
+    if (mode === "amt") {
+      const ap = parseNum(addPrice), aq = parseNum(addQty);
+      if (ap > 0 && aq > 0) addAmt.value = (ap * aq).toLocaleString("ko-KR");
+    } else if (mode === "qty") {
+      const ap = parseNum(addPrice), aa = parseNum(addAmt);
+      if (ap > 0 && aa > 0) addQty.value = Math.floor(aa / ap).toLocaleString("ko-KR");
+    } else if (mode === "target") {
+      const cp = parseNum(curPrice), cq = parseNum(curQty);
+      const ap = parseNum(addPrice), tp = parseNum(targetAvg);
+      if (!tp && cp > 0 && ap > 0 && cp !== ap) {
+        targetAvg.value = Math.round((cp + ap) / 2).toLocaleString("ko-KR");
+      }
+    }
+    calcAvg();
+  }
+  modeQty.onclick = () => setAddMode("qty");
+  modeAmt.onclick = () => setAddMode("amt");
+  modeTarget.onclick = () => setAddMode("target");
+
+  function calcAvg() {
+    const cp = parseNum(curPrice), cq = parseNum(curQty);
+    const ap = parseNum(addPrice);
+    let aq = parseNum(addQty);
+    let targetMsg = "";
+    let targetSub = "";
+    let targetOk = false;
+    if (addMode === "amt") {
+      const aa = parseNum(addAmt);
+      aq = ap > 0 ? Math.floor(aa / ap) : 0;
+      if (ap > 0 && aa > 0) {
+        const used = aq * ap;
+        const left = aa - used;
+        addCalcHint.classList.add("show");
+        addCalcHint.querySelector(".need-k").textContent = "추가 매수 수량";
+        amtQtyBig.textContent = `${fmt(aq)}주 매수`;
+        amtUsedSub.textContent = left > 0
+          ? `${fmt(used)}원 사용 · 남는 돈 ${fmt(left)}원`
+          : `${fmt(used)}원 사용`;
+      } else {
+        addCalcHint.classList.remove("show");
+      }
+    } else if (addMode === "target") {
+      const tp = parseNum(targetAvg);
+      aq = 0;
+      addCalcHint.classList.remove("show");
+      if (cp <= 0 || cq <= 0 || ap <= 0 || tp <= 0) {
+        targetMsg = "숫자를 모두 넣어 주세요";
+        targetSub = "기존 평단 · 수량 · 추가 매수가 · 낮추고 싶은 평단";
+      } else if (tp === ap) {
+        targetMsg = "추가 매수가와 같게는 어려워요";
+        targetSub = "조금 더 높게 또는 낮게 넣어 주세요";
+      } else if ((cp > ap && tp > ap && tp < cp) || (cp < ap && tp > cp && tp < ap)) {
+        const need = Math.ceil(cq * (cp - tp) / (tp - ap));
+        aq = Math.max(0, need);
+        targetOk = true;
+        targetMsg = `${fmt(aq)}주 더 사면 돼요`;
+        targetSub = `약 ${fmt(aq * ap)}원 필요`;
+      } else {
+        const lo = Math.min(cp, ap), hi = Math.max(cp, ap);
+        targetMsg = "사잇값을 넣어 주세요";
+        targetSub = `${fmt(lo)}원 ~ ${fmt(hi)}원 사이`;
+      }
+    } else {
+      if (ap > 0 && aq > 0) {
+        addCalcHint.classList.add("show");
+        addCalcHint.querySelector(".need-k").textContent = "추가 매수 금액";
+        amtQtyBig.textContent = `${fmt(aq * ap)}원`;
+        amtUsedSub.textContent = `${fmt(aq)}주 × ${fmt(ap)}원`;
+      } else {
+        addCalcHint.classList.remove("show");
+      }
+    }
+    const np = parseNum(nowPrice);
+    const tq = cq + aq;
+    const ta = cp * cq + ap * aq;
+    const retLabel = document.getElementById("nowReturnLabel");
+    const retEl = document.getElementById("nowReturn");
+    if (addMode === "target") {
+      needQtyBig.textContent = targetMsg;
+      needQtyBig.style.color = targetOk ? "#ffffff" : "#e2e8f0";
+      needAmtSub.textContent = targetSub;
+    }
+    if (tq <= 0) {
+      document.getElementById("newAvg").textContent = "0원";
+      document.getElementById("avgDiff").textContent = "위 칸에 숫자를 넣어 주세요";
+      document.getElementById("avgDiff").className = "res-diff";
+      document.getElementById("totQty").textContent = "0주";
+      document.getElementById("totAmt").textContent = "0원";
+      retLabel.textContent = "1주 가격 기준 수익률 · 평가손익";
+      retEl.textContent = "-";
+      retEl.className = "rg-v";
+      const remEl0 = document.getElementById("nowRemain");
+      if (remEl0) remEl0.textContent = "";
+      return;
+    }
+    const navg = ta / tq;
+    document.getElementById("newAvg").textContent = fmt(navg) + "원";
+    document.getElementById("totQty").textContent = fmt(tq) + "주";
+    document.getElementById("totAmt").textContent = fmt(ta) + "원";
+
+    const diffEl = document.getElementById("avgDiff");
+    if (cp > 0 && cq > 0) {
+      const diff = navg - cp;
+      const pct = Math.abs(diff / cp * 100).toFixed(1);
+      if (diff < 0) {
+        diffEl.textContent = `기존보다 ${fmt(Math.abs(diff))}원 낮아져요 (-${pct}%)`;
+        diffEl.className = "res-diff down";
+      } else if (diff > 0) {
+        diffEl.textContent = `기존보다 ${fmt(diff)}원 높아져요 (+${pct}%)`;
+        diffEl.className = "res-diff up";
+      } else {
+        diffEl.textContent = "기존 평단가와 같아요";
+        diffEl.className = "res-diff";
+      }
+    } else {
+      diffEl.textContent = "첫 매수 기준 평균단가";
+      diffEl.className = "res-diff";
+    }
+
+    if (addMode !== "target") {
+      retLabel.textContent = "1주 가격 기준 수익률 · 평가손익";
+      retEl.style.color = "";
+      if (np > 0 && navg > 0) {
+        const pnl = (np - navg) * tq;
+        const evalAmt = np * tq;
+        const rPct = (np - navg) / navg * 100;
+        const sign = pnl > 0 ? "+" : "";
+        retEl.textContent = `${sign}${rPct.toFixed(1)}% (${sign}${fmt(pnl)}원)`;
+        retEl.className = "rg-v " + (pnl > 0 ? "plus" : (pnl < 0 ? "minus" : ""));
+        const remEl = document.getElementById("nowRemain");
+        if (remEl) {
+          remEl.textContent = pnl < 0
+            ? `남은 원금 ${fmt(evalAmt)}원`
+            : `현재 평가금액 ${fmt(evalAmt)}원`;
+        }
+      } else {
+        retEl.textContent = "1주 가격을 넣어 주세요";
+        retEl.className = "rg-v";
+        const remEl = document.getElementById("nowRemain");
+        if (remEl) remEl.textContent = "";
+      }
+    }
+  }
+
+  [curPrice, curQty, addPrice, addQty, addAmt, targetAvg].forEach(el => attachComma(el, calcAvg));
+  attachComma(nowPrice, () => {
+    addPrice.value = nowPrice.value;
+    calcAvg();
+  });
+  document.getElementById("clearAddSec").onclick = () => {
+    addPrice.value = "";
+    addQty.value = "";
+    addAmt.value = "";
+    targetAvg.value = "";
+    calcAvg();
+  };
+  calcAvg();
+
+  // Stock search -> fills closing price into 3. 현재가 only
+  const stkSearch = document.getElementById("stkSearch");
+  const stkClear = document.getElementById("stkClear");
+  const stkDd = document.getElementById("stkDd");
+  const pickedNote = document.getElementById("pickedNote");
+
+  function hideDd() { stkDd.style.display = "none"; }
+  function openDd(q) {
+    const t = q.trim().toLowerCase();
+    const tn = t.replace(/\s+/g, "");
+    if (!tn) { hideDd(); return; }
+    const hits = SD.stocks.filter(s => {
+      const nameL = s[0].toLowerCase();
+      const nameN = nameL.replace(/\s+/g, "");
+      return nameL.includes(t) || nameN.includes(tn) || s[1].toLowerCase().includes(tn);
+    }).sort((a, b) => {
+      const an = a[0].toLowerCase().replace(/\s+/g, "");
+      const bn = b[0].toLowerCase().replace(/\s+/g, "");
+      const aExact = (an === tn || a[1].toLowerCase() === tn) ? 0 : 1;
+      const bExact = (bn === tn || b[1].toLowerCase() === tn) ? 0 : 1;
+      if (aExact !== bExact) return aExact - bExact;
+      const aStart = an.startsWith(tn) ? 0 : 1;
+      const bStart = bn.startsWith(tn) ? 0 : 1;
+      if (aStart !== bStart) return aStart - bStart;
+      const aEtf = a[2] === "ETF" ? 1 : 0;
+      const bEtf = b[2] === "ETF" ? 1 : 0;
+      if (aEtf !== bEtf) return aEtf - bEtf;
+      if (a[0].length !== b[0].length) return a[0].length - b[0].length;
+      return a[0].localeCompare(b[0], "ko");
+    }).slice(0, 30);
+    stkDd.innerHTML = "";
+    if (!hits.length) {
+      stkDd.innerHTML = `<div class="dd-item" style="justify-content:center;color:#64748b;cursor:default">검색 결과 없음</div>`;
+    } else {
+      for (const s of hits) {
+        const el = document.createElement("div");
+        const isEtf = s[2] === "ETF";
+        el.className = "dd-item";
+        el.innerHTML = `
+          <div>${s[0]} <span class="dd-meta">${s[1]}</span>${isEtf ? `<span class="dd-etf">ETF</span>` : ""}</div>
+          <div class="dd-price">${fmt(s[3])}원</div>
+        `;
+        el.onclick = () => {
+          stkSearch.value = s[0];
+          stkClear.style.display = "block";
+          hideDd();
+          const priceStr = s[3].toLocaleString("ko-KR");
+          nowPrice.value = priceStr;
+          addPrice.value = priceStr;
+          pickedNote.textContent = isEtf
+            ? `${s[0]}(ETF) 가격 ${fmt(s[3])}원을 '1주 가격 · 추가 매수가'에 넣었어요.`
+            : `${s[0]} ${sDate} 종가 ${fmt(s[3])}원을 '1주 가격 · 추가 매수가'에 넣었어요.`;
+          calcAvg();
+          pickedNote.style.display = "block";
+        };
+        stkDd.appendChild(el);
+      }
+    }
+    stkDd.style.display = "block";
+  }
+
+  stkSearch.addEventListener("input", () => {
+    stkClear.style.display = stkSearch.value ? "block" : "none";
+    openDd(stkSearch.value);
+  });
+  stkSearch.addEventListener("focus", () => {
+    if (stkSearch.value.trim()) openDd(stkSearch.value);
+  });
+  stkClear.onclick = () => {
+    stkSearch.value = "";
+    stkClear.style.display = "none";
+    pickedNote.style.display = "none";
+    hideDd();
+    stkSearch.focus();
+  };
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".search-wrap")) hideDd();
+  });
+</script>
+</body>
+</html>
