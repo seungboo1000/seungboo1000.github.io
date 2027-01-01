@@ -54,6 +54,7 @@
 
     var box = document.createElement("div");
     box.className = "sg-modal";
+    modal = box;
 
     var head = document.createElement("div");
     head.className = "sg-head";
