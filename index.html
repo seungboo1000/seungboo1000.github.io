@@ -40,14 +40,34 @@
   header {
     background: linear-gradient(155deg, #101e30 0%, #1d3554 100%);
     color: #fff;
-    padding: 24px 20px 22px;
+    padding: 20px 18px 0;
     border-radius: 0 0 26px 26px;
     margin: 0 -16px 18px;
     box-shadow: 0 10px 24px rgba(16, 30, 48, 0.16);
+    overflow: hidden;
   }
   .hdr-inner {
     max-width: 688px;
     margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hdr-text {
+    padding-bottom: 20px;
+    min-width: 0;
+  }
+  .hero-photo {
+    position: relative;
+    z-index: 1;
+    width: 112px;
+    height: 132px;
+    object-fit: cover;
+    object-position: top center;
+    flex-shrink: 0;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
   }
   .brand-line {
     font-size: 15px;
@@ -625,9 +645,12 @@
 <div class="wrap">
   <header>
     <div class="hdr-inner">
-      <div class="brand-line">OBS 주식학교 · 승부시점 김승관멘토</div>
-      <h1>승부선·승부가격 확인 노트</h1>
-      <div class="meta-date" id="metaDate">데이터 불러오는 중...</div>
+      <div class="hdr-text">
+        <div class="brand-line">OBS 주식학교 · 승부시점 김승관멘토</div>
+        <h1>승부선·승부가격 확인 노트</h1>
+        <div class="meta-date" id="metaDate">데이터 불러오는 중...</div>
+      </div>
+      <img src="mentor.png" alt="김승관 멘토" class="hero-photo">
     </div>
   </header>
 
