@@ -9,7 +9,7 @@
   var VIDEO = (script && script.getAttribute("data-video")) || "guide.mp4";
   var VISIT_KEY = PAGE === "calc" ? "seungboo_calc_guide_visits" : "seungboo_note_guide_visits";
   var HIDE_KEY = PAGE === "calc" ? "seungboo_calc_guide_hide" : "seungboo_note_guide_hide";
-  var MAX_AUTO_VISITS = 5;
+  var MAX_AUTO_VISITS = 20;
   var BTN_TEXT = "▶ 15초 사용 가이드 보기";
 
   var store = {
@@ -22,9 +22,9 @@
   function injectCss() {
     if (document.getElementById("sg-guide-style")) return;
     var css = [
-      ".sg-open-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;min-height:38px;padding:9px 15px;border:0;border-radius:999px;background:#d4ae54;color:#0b1624;font-family:inherit;font-size:14.5px;font-weight:800;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 3px 10px rgba(212,174,84,.35);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;width:-moz-fit-content;width:fit-content}",
+      ".sg-open-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;min-height:46px;padding:12px 20px;border:0;border-radius:999px;background:#d4ae54;color:#0b1624;font-family:inherit;font-size:17px;font-weight:800;line-height:1.1;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 4px 14px rgba(212,174,84,.45);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;width:-moz-fit-content;width:fit-content}",
       ".sg-open-btn:active{transform:translateY(1px);filter:brightness(.96)}",
-      "@media (max-width:380px){.sg-open-btn{font-size:13px;padding:8px 12px;min-height:36px}}",
+      "@media (max-width:380px){.sg-open-btn{font-size:15px;padding:11px 16px;min-height:44px}}",
       ".sg-backdrop{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(4,10,18,.8);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}",
       ".sg-modal{position:relative;display:flex;flex-direction:column;width:100%;max-width:420px;max-height:92vh;max-height:92dvh;overflow:hidden;background:#0b1624;color:#fff;border:1.5px solid rgba(212,174,84,.6);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.6);font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif}",
       ".sg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;padding:13px 12px 11px 18px;border-bottom:1px solid rgba(212,174,84,.22)}",
