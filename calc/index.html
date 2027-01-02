@@ -96,25 +96,49 @@
     font-weight: 600;
     color: #cbd5e1;
   }
-  .news-shortcut {
-    display: inline-flex;
+  /* ── 상단 이동 탭 (sticky) ── */
+  .quick-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0c1727;
+    border-bottom: 1.5px solid rgba(212, 174, 84, 0.35);
+    padding: 8px 12px;
+  }
+  .quick-nav-inner {
+    max-width: 688px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.18fr;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .quick-nav a {
+    display: flex;
     align-items: center;
-    gap: 4px;
-    margin-top: 7px;
-    min-height: 30px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(218, 178, 86, 0.65);
-    background: rgba(218, 178, 86, 0.14);
-    color: #f3d67d;
-    font-size: 12.5px;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 6px;
+    border-radius: 10px;
+    color: #cbd5e1;
     text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     white-space: nowrap;
   }
-  .news-shortcut:active { background: rgba(218, 178, 86, 0.28); }
+  .quick-nav a:active { background: rgba(255, 255, 255, 0.12); }
+  .quick-nav a.on {
+    background: var(--gold);
+    color: #0c1727;
+    box-shadow: 0 3px 10px rgba(212, 174, 84, 0.3);
+  }
+  @media (max-width: 360px) {
+    .quick-nav a { font-size: 14.5px; }
+  }
   .hero-photo {
     position: relative;
     z-index: 1;
@@ -442,6 +466,15 @@
 </style>
 </head>
 <body>
+
+<nav class="quick-nav" aria-label="페이지 이동">
+  <div class="quick-nav-inner">
+    <a href="../">승부노트</a>
+    <a href="./" class="on" aria-current="page">분할매수</a>
+    <a href="../news/">주말 속보</a>
+  </div>
+</nav>
+
 <div class="wrap">
   <header class="hero">
     <div class="hero-left">
@@ -449,7 +482,6 @@
       <div class="hero-mentor">김승관 멘토</div>
       <h1>분할매수 계산 노트</h1>
       <div id="closeDateBadge" class="sub">숫자만 넣으면 내 평단가·수익률이 바로 나와요</div>
-      <a href="../news/" class="news-shortcut">주말 속보 →</a>
     </div>
     <img src="mentor.png" alt="김승관 멘토" class="hero-photo">
   </header>

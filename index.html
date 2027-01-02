@@ -94,25 +94,49 @@
     font-size: 15px;
     color: #c8d3e2;
   }
-  .news-shortcut {
-    display: inline-flex;
+  /* ── 상단 이동 탭 (sticky) ── */
+  .quick-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0c1727;
+    border-bottom: 1.5px solid rgba(212, 174, 84, 0.35);
+    padding: 8px 12px;
+  }
+  .quick-nav-inner {
+    max-width: 688px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.18fr;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .quick-nav a {
+    display: flex;
     align-items: center;
-    gap: 4px;
-    margin-top: 8px;
-    min-height: 32px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(212, 174, 84, 0.65);
-    background: rgba(212, 174, 84, 0.14);
-    color: #f3d67d;
-    font-size: 13.5px;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 6px;
+    border-radius: 10px;
+    color: #cbd5e1;
     text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     white-space: nowrap;
   }
-  .news-shortcut:active { background: rgba(212, 174, 84, 0.28); }
+  .quick-nav a:active { background: rgba(255, 255, 255, 0.12); }
+  .quick-nav a.on {
+    background: var(--gold);
+    color: #0c1727;
+    box-shadow: 0 3px 10px rgba(212, 174, 84, 0.3);
+  }
+  @media (max-width: 360px) {
+    .quick-nav a { font-size: 14.5px; }
+  }
 
   .def-box {
     display: grid;
@@ -668,6 +692,15 @@
 </style>
 </head>
 <body>
+
+<nav class="quick-nav" aria-label="페이지 이동">
+  <div class="quick-nav-inner">
+    <a href="./" class="on" aria-current="page">승부노트</a>
+    <a href="./calc/">분할매수</a>
+    <a href="./news/">주말 속보</a>
+  </div>
+</nav>
+
 <div class="wrap">
   <header>
     <div class="hdr-inner">
@@ -675,7 +708,6 @@
         <div class="brand-line">OBS 주식학교 · 승부시점 김승관멘토</div>
         <h1>승부선·승부가격 확인 노트</h1>
         <div class="meta-date" id="metaDate">데이터 불러오는 중...</div>
-        <a href="./news/" class="news-shortcut">주말 속보 →</a>
       </div>
       <img src="mentor.png" alt="김승관 멘토" class="hero-photo">
     </div>
