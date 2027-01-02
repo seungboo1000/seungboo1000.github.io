@@ -7,22 +7,22 @@
  * - updated: ISO 8601 (+09:00) — 화면의 "마지막 업데이트 (KST)"에 표시됩니다.
  * - items[].cat: categories의 id 중 하나 (mideast / oil / coin / politics)
  * - 텍스트 안의 **굵게** 는 진한 글씨로 렌더링됩니다. (HTML 태그는 넣지 마세요)
- * - 최종 확인: 2027-01-02 17:18 KST
+ * - 최종 확인: 2027-01-02 17:48 KST
  * ============================================================ */
 window.WEEKEND_NEWS = {
-  updated: "2027-01-02T17:18:00+09:00",
+  updated: "2027-01-02T17:48:00+09:00",
 
   /* ① 지금 제일 큰 이슈 — 카드 1~2개 */
   summary: [
     {
       tag: "① 핵심",
       lead: true,
-      stamp: "1/2 17:18 KST 기준",
+      stamp: "1/2 17:48 KST 기준",
       title: "미·이스라엘 공습 재개…이란 28개 주 피격",
       points: [
         "**24시간 추가 공습** 합의·**핵시설 대피령**",
         "이란, IAEA에 **\"포르도 외부 방사능 정상\"** 공식 통보",
-        "이란 **구리·티타늄 시설 피격**·영공 폐쇄 **1/3 연장**",
+        "**샤잔드 석유화학·구리·티타늄 시설** 연쇄 피격",
         "페제시키안 **\"파괴적 대응\"**·두바이 **1명 사망**"
       ],
       links: [
@@ -33,7 +33,7 @@ window.WEEKEND_NEWS = {
     {
       tag: "② 시장",
       lead: false,
-      stamp: "1/2 17:18 KST 기준",
+      stamp: "1/2 17:48 KST 기준",
       title: "IRGC 유조선 금지…휘발유 최고가 재검토",
       points: [
         "산업부 **\"1월 물량 정상…최고가 재도입 검토\"**",
@@ -240,6 +240,17 @@ window.WEEKEND_NEWS = {
       ]
     },
     {
+      id: "t31",
+      date: "2027-01-02",
+      time: "17:35",
+      cat: "oil",
+      title: "이란 중부 샤잔드 석유화학 단지 피격…에너지 시설 연쇄 타격",
+      body: "이란 중부 마르카지주 부지사는 미·이스라엘 발사체가 **샤잔드(Shazand) 석유화학 단지**를 타격해 긴급 구조대가 출동했다고 밝혔습니다. 테헤란 연료 저장고·사난다즈 석유화학 단지·케르만주 광물 시설에 이어 **에너지·소재 기반시설 피격**이 확대되고 있습니다. 한편 앤디 버넘 영국 총리는 공습 전 트럼프 대통령에게 외교적 대안을 촉구했고, **영국군 기지는 이번 공습에 사용되지 않았다**고 BBC가 보도했습니다.",
+      links: [
+        { label: "Iran International", url: "https://www.iranintl.com/en/liveblog/202701023937" }
+      ]
+    },
+    {
       id: "t30",
       date: "2027-01-02",
       time: "17:00",
@@ -337,18 +348,6 @@ window.WEEKEND_NEWS = {
       links: [
         { label: "ABC News", url: "https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063" },
         { label: "Iran International", url: "https://www.iranintl.com/en/liveblog/202701023937" }
-      ]
-    },
-    {
-      id: "t21",
-      date: "2027-01-02",
-      time: "15:10",
-      cat: "mideast",
-      title: "IAEA, 포르도 안전 정보 요청…이란 아직 무응답",
-      body: "국제원자력기구(IAEA)가 포르도 우라늄 농축 시설 피격 보도와 관련해 이란 원자력 당국에 **핵안전·보안 정보 제공을 공식 요청**했으나 아직 답변을 받지 못했다고 밝혔습니다. 한편 이스라엘군(IDF)은 **탄도미사일·방공망을 겨냥한 추가 타격**을 시작했습니다.",
-      links: [
-        { label: "Iran International", url: "https://www.iranintl.com/en/liveblog/202701023937" },
-        { label: "ABC News", url: "https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063" }
       ]
     },
     {
