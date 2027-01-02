@@ -7,33 +7,33 @@
  * - updated: ISO 8601 (+09:00) — 화면의 "마지막 업데이트 (KST)"에 표시됩니다.
  * - items[].cat: categories의 id 중 하나 (mideast / oil / coin / politics)
  * - 텍스트 안의 **굵게** 는 진한 글씨로 렌더링됩니다. (HTML 태그는 넣지 마세요)
- * - 최종 확인: 2027-01-02 14:48 KST
+ * - 최종 확인: 2027-01-02 15:18 KST
  * ============================================================ */
 window.WEEKEND_NEWS = {
-  updated: "2027-01-02T14:48:00+09:00",
+  updated: "2027-01-02T15:18:00+09:00",
 
   /* ① 지금 제일 큰 이슈 — 카드 1~2개 */
   summary: [
     {
       tag: "① 핵심",
       lead: true,
-      stamp: "1/2 14:19 KST 기준",
+      stamp: "1/2 15:18 KST 기준",
       title: "미·이스라엘 공습 재개…이란 27개 주 피격",
       points: [
-        "**27개 주 피격**·**포르도 핵시설** 공격",
+        "**27개 주 피격**·**포르도 핵시설** 공격(IAEA 문의)",
         "트럼프 **\"오래 계속\"**·**곡괭이산 타격** 가능성",
-        "CENTCOM, **MOAB 투하** 공식 확인",
-        "걸프 방공망 가동…**에미레이트 체크인 중단**"
+        "두바이 **요격 파편 1명 사망**·에미레이트 중단",
+        "이란, **유엔 안보리 긴급회의** 소집 요청"
       ],
       links: [
         { label: "연합뉴스 1/2 14:08 (종합)", url: "https://www.yna.co.kr/view/AKR20270102046300079" },
-        { label: "연합뉴스 1/2 12:43 (포르도)", url: "https://www.yna.co.kr/view/AKR20270102041700079" }
+        { label: "Iran Intl 1/2 (두바이·IAEA)", url: "https://www.iranintl.com/en/liveblog/202701023937" }
       ]
     },
     {
       tag: "② 시장",
       lead: false,
-      stamp: "1/2 14:19 KST 기준",
+      stamp: "1/2 15:18 KST 기준",
       title: "IRGC, 유조선 접안 금지…유가·코인 긴장",
       points: [
         "IRGC, **유조선 접안 금지**…위반 땐 공격 표적",
@@ -237,6 +237,41 @@ window.WEEKEND_NEWS = {
       body: "미 중부사령부(CENTCOM)가 영상과 함께 **'장대한 분노' 작전 재개 첫 시간**에 호르무즈 해협 상선과 주변국을 위협해 온 IRGC 거점 섬에 **GBU-43(MOAB, 모든 폭탄의 어머니)**를 투하했다고 공식 확인했습니다.",
       links: [
         { label: "ABC News", url: "https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063" }
+      ]
+    },
+    {
+      id: "t20",
+      date: "2027-01-02",
+      time: "15:05",
+      cat: "mideast",
+      title: "두바이 방공망 요격 파편…1명 사망·2명 부상",
+      body: "두바이 미디어 오피스는 나드 알 셰바 지역 건물에 **방공망 요격 파편이 떨어져 인도 국적자 1명이 숨지고 2명이 다쳤다**고 공식 발표했습니다. 걸프 지역 민간인 인명 피해가 공식 확인된 것은 이번이 처음입니다.",
+      links: [
+        { label: "ABC News", url: "https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063" },
+        { label: "Iran International", url: "https://www.iranintl.com/en/liveblog/202701023937" }
+      ]
+    },
+    {
+      id: "t21",
+      date: "2027-01-02",
+      time: "15:10",
+      cat: "mideast",
+      title: "IAEA, 포르도 안전 정보 요청…이란 아직 무응답",
+      body: "국제원자력기구(IAEA)가 포르도 우라늄 농축 시설 피격 보도와 관련해 이란 원자력 당국에 **핵안전·보안 정보 제공을 공식 요청**했으나 아직 답변을 받지 못했다고 밝혔습니다. 한편 이스라엘군(IDF)은 **탄도미사일·방공망을 겨냥한 추가 타격**을 시작했습니다.",
+      links: [
+        { label: "Iran International", url: "https://www.iranintl.com/en/liveblog/202701023937" },
+        { label: "ABC News", url: "https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063" }
+      ]
+    },
+    {
+      id: "t22",
+      date: "2027-01-02",
+      time: "14:08",
+      cat: "politics",
+      title: "이란, 유엔 안보리 긴급회의 소집 요청",
+      body: "골람호세인 다르지 주유엔 이란 차석대사가 안보리 의장과 유엔 임시 사무총장에게 긴급 서한을 보내 **미국·이스라엘 공습에 대한 안보리 긴급회의 소집**을 요청했습니다. 모흐센 레자이 최고국가안보회의(SNSC) 사무총장은 \"전쟁에 가담한 모든 세력의 이익을 타격하겠다\"고 경고했습니다.",
+      links: [
+        { label: "서울신문", url: "https://m.seoul.co.kr/news/international/2027/01/02/20270102500016?cp=seoul" }
       ]
     },
     {
