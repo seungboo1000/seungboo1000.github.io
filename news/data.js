@@ -7,33 +7,33 @@
  * - updated: ISO 8601 (+09:00) — 화면의 "마지막 업데이트 (KST)"에 표시됩니다.
  * - items[].cat: categories의 id 중 하나 (mideast / oil / coin / politics)
  * - 텍스트 안의 **굵게** 는 진한 글씨로 렌더링됩니다. (HTML 태그는 넣지 마세요)
- * - 최종 확인: 2027-01-02 18:48 KST
+ * - 최종 확인: 2027-01-02 19:18 KST
  * ============================================================ */
 window.WEEKEND_NEWS = {
-  updated: "2027-01-02T18:48:00+09:00",
+  updated: "2027-01-02T19:18:00+09:00",
 
   /* ① 지금 제일 큰 이슈 — 카드 1~2개 */
   summary: [
     {
       tag: "① 핵심",
       lead: true,
-      stamp: "1/2 18:48 KST 기준",
-      title: "미·이스라엘 공습…대사관 피격·항구 중단",
+      stamp: "1/2 19:18 KST 기준",
+      title: "미·이스라엘 공습…중국 규탄·UAE 피해 확대",
       points: [
+        "**중국 외교부** \"군사공격 규탄…즉각 중단 촉구\"",
+        "**UAE 공식 집계** 1명 사망·13명 부상(두바이 12명)",
         "**리야드·바그다드 미 대사관** 드론 피격 보도",
-        "이스라엘군 **\"모즈타바 겨냥 공습…결과 평가 중\"**",
-        "미 **핵항모 2척(루즈벨트·부시)** 토마호크 발사",
-        "**카타르에너지** 라스라판·메사이드 항구 전면 중단"
+        "이스라엘군 **\"모즈타바 겨냥 공습…결과 평가 중\"**"
       ],
       links: [
-        { label: "연합뉴스 1/2 18:02 (IDF)", url: "https://www.yna.co.kr/view/AKR20270102063800009" },
-        { label: "Iran Intl 1/2 (카타르·IAEA)", url: "https://www.iranintl.com/en/liveblog/202701023937" }
+        { label: "연합뉴스 1/2 18:41 (중국)", url: "https://www.yna.co.kr/view/AKR20270102066500009" },
+        { label: "Iran Intl 1/2 (UAE·카타르)", url: "https://www.iranintl.com/en/liveblog/202701023937" }
       ]
     },
     {
       tag: "② 시장",
       lead: false,
-      stamp: "1/2 18:48 KST 기준",
+      stamp: "1/2 19:18 KST 기준",
       title: "정부 24시간 점검…유가·항공 차질 확산",
       points: [
         "정부 **\"4일 변동성 대비 24시간 점검체계 가동\"**",
@@ -216,6 +216,28 @@ window.WEEKEND_NEWS = {
       ]
     },
     {
+      id: "t37",
+      date: "2027-01-02",
+      time: "19:05",
+      cat: "politics",
+      title: "중국 외교부 \"미·이스라엘 공습 규탄…즉각 중단 촉구\"",
+      body: "**중국 외교부 대변인**이 미국·이스라엘의 대이란 재공격에 대해 **\"반대하며 규탄한다\"**는 공식 입장을 냈습니다. **\"군사적 수단으로는 문제를 해결할 수 없으며 대화·협상이 유일하게 올바른 길\"**이라며 **\"군사행동을 즉각 중단해 사태 악화를 막으라\"**고 촉구했습니다.",
+      links: [
+        { label: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20270102066500009" }
+      ]
+    },
+    {
+      id: "t36",
+      date: "2027-01-02",
+      time: "18:47",
+      cat: "mideast",
+      title: "UAE \"1명 사망·13명 부상…주권 수호 주저 안 할 것\"",
+      body: "**아랍에미리트(UAE) 외교부**는 이란의 보복 공격으로 **인도 국적자 1명이 사망하고 13명이 다쳤다**(두바이 요격 파편 12명·아부다비 네팔인 1명)고 공식 집계하고, **\"어떤 상황에서도 안보·주권 수호에 주저하지 않겠다\"**고 밝혔습니다. 한편 이란군은 쿠웨이트 캠프 아리프잔·사우디 알카르지 미군 패트리엇·레이더를 아라시-2 드론으로 공격했다고 주장했습니다(미확인).",
+      links: [
+        { label: "Iran International", url: "https://www.iranintl.com/en/liveblog/202701023937" }
+      ]
+    },
+    {
       id: "t35",
       date: "2027-01-02",
       time: "18:45",
@@ -346,18 +368,6 @@ window.WEEKEND_NEWS = {
       body: "이란과 연계된 이라크 인민동원군(PMF)을 겨냥한 공습으로 **최소 10명이 숨지고 10명이 다쳤다**고 AFP가 보도했습니다. 이란 파르스주에서도 **최소 13명 사망·20여 명 부상**이 보고됐고, 반다르아바스에서는 영아를 포함해 4명이 숨졌습니다.",
       links: [
         { label: "SBS News (AFP)", url: "https://www.sbs.com.au/news/live-blog/live-us-and-israel-launch-joint-strikes-on-iran-as-explosions-rock-tehran/g8eagisvu" }
-      ]
-    },
-    {
-      id: "t20",
-      date: "2027-01-02",
-      time: "15:05",
-      cat: "mideast",
-      title: "두바이 방공망 요격 파편…1명 사망·2명 부상",
-      body: "두바이 미디어 오피스는 나드 알 셰바 지역 건물에 **방공망 요격 파편이 떨어져 인도 국적자 1명이 숨지고 2명이 다쳤다**고 공식 발표했습니다. 걸프 지역 민간인 인명 피해가 공식 확인된 것은 이번이 처음입니다.",
-      links: [
-        { label: "ABC News", url: "https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063" },
-        { label: "Iran International", url: "https://www.iranintl.com/en/liveblog/202701023937" }
       ]
     },
     {
