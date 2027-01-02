@@ -15,13 +15,7 @@ window.WEEKEND_NEWS = {
   items: [                                   // ② 시간순 타임라인 (최신 시각이 위로 자동 정렬)
     { id, date: "YYYY-MM-DD", time: "HH:MM"|"", cat, title, body,
       links: [{ label, url }] }
-  ],
-  checklist: {                               // ③ 월요일 장 시작 체크포인트
-    hoursTitle, hoursSub,
-    hours: [{ k, v }],
-    hoursSource: { label, url },
-    groups: [{ title, items: [{ id, text }] }]
-  }
+  ]
 }
 ```
 
@@ -29,5 +23,5 @@ window.WEEKEND_NEWS = {
 - 화면은 모바일 한눈에 보기용 콤팩트 UI입니다. `summary[].points`는 **각 1줄 수준(약 30자 이내)**으로 짧게 쓰고, 자세한 수치·설명은 `items[].body`에 둡니다. `summary[].title`도 25자 안팎으로 짧게 유지하세요.
 - `items[].title`은 타임라인 접힌 행에 표시되므로 25자 안팎의 짧은 제목으로 쓰고, 상세 설명은 `items[].body`에 씁니다. 타임라인은 `<details>` 아코디언으로 최신 1건만 기본 펼침입니다.
 - `items[].cat`은 `categories`의 id 중 하나여야 탭 분류가 맞습니다.
-- 체크리스트 체크 상태는 방문자 브라우저의 `localStorage`(`seungboo_weekend_check_v1`)에만 저장됩니다.
+- ③ 장 시작 체크포인트(`checklist`) 섹션은 2027-01-02 제거했습니다. 데이터에는 `updated`, `summary`, `categories`, `items`만 둡니다.
 - 페이지 공개 주소: https://seungboo1000.github.io/news/

@@ -349,9 +349,7 @@
     font-weight: 600;
     color: #263243;
   }
-  .sum-list b, .tl-body b, .check-text b, .hours-v b { font-weight: 800; color: var(--navy); }
-  .hours-v b { color: #fff; }
-  .hours-v em { font-style: normal; color: #f3d67d; }
+  .sum-list b, .tl-body b { font-weight: 800; color: var(--navy); }
   .empty {
     text-align: center;
     padding: 18px 10px;
@@ -359,97 +357,6 @@
     font-weight: 700;
     color: var(--muted);
   }
-
-  /* ── ③ 개장 시간 카드 ── */
-  .hours-card {
-    background: var(--navy);
-    color: #fff;
-    border-radius: 14px;
-    padding: 11px 12px 8px;
-    margin-bottom: 8px;
-    box-shadow: 0 5px 14px rgba(16, 30, 48, 0.16);
-  }
-  .hours-title {
-    margin: 0 0 1px;
-    font-size: 16px;
-    font-weight: 900;
-    color: var(--gold);
-    letter-spacing: -0.02em;
-  }
-  .hours-sub {
-    margin: 0 0 5px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #cbd5e1;
-    line-height: 1.4;
-  }
-  .hours-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-    padding: 5px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.13);
-  }
-  .hours-row:first-child { border-top: 0; }
-  .hours-k { font-size: 13.5px; font-weight: 700; color: #dbe4ef; white-space: nowrap; }
-  .hours-v { font-size: 14.5px; font-weight: 800; color: #fff; text-align: right; }
-  .hours-card .src-link {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.24);
-    color: #f3d67d;
-  }
-
-  /* ── ③ 체크리스트 ── */
-  .check-card {
-    background: var(--card);
-    border: 1.5px solid var(--line);
-    border-radius: 14px;
-    padding: 2px 11px 4px;
-    box-shadow: 0 2px 8px rgba(16, 30, 48, 0.05);
-  }
-  .check-group { padding-bottom: 2px; }
-  .check-g-title {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin: 9px 0 0;
-    font-size: 15px;
-    font-weight: 900;
-    color: var(--navy);
-    letter-spacing: -0.02em;
-  }
-  .check-g-title .bar {
-    width: 4px;
-    height: 14px;
-    border-radius: 3px;
-    background: var(--gold);
-    flex-shrink: 0;
-  }
-  .check-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    padding: 7px 0;
-    border-top: 1px solid #f0ece3;
-    cursor: pointer;
-    min-height: 40px;
-  }
-  .check-item input[type="checkbox"] {
-    flex-shrink: 0;
-    width: 21px;
-    height: 21px;
-    margin: 1px 0 0;
-    accent-color: #c9a13f;
-    cursor: pointer;
-  }
-  .check-text {
-    font-size: 15px;
-    line-height: 1.45;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .check-item.done .check-text { color: #8a94a3; text-decoration: line-through; }
 
   .notice {
     text-align: center;
@@ -464,7 +371,6 @@
     .sum-list li { font-size: 15px; }
     .tl-main { font-size: 14.5px; }
     .tl-body { font-size: 15px; }
-    .check-text { font-size: 14.5px; }
     .sec-head h2 { font-size: 17.5px; }
   }
 </style>
@@ -509,24 +415,6 @@
       <div class="list-info" id="listInfo" aria-live="polite"></div>
       <div id="timelineList"></div>
       <div id="emptyMsg" class="empty" hidden>해당 분류의 속보가 없습니다.</div>
-    </section>
-
-    <!-- ③ 월요일(1/4) 장 시작 체크포인트 -->
-    <section id="checklist" aria-labelledby="checklistTitle">
-      <div class="sec-head">
-        <span class="sec-num" aria-hidden="true">3</span>
-        <div>
-          <h2 id="checklistTitle">월요일(1/4) 장 시작 체크포인트</h2>
-          <p class="sec-sub">개장 전에 확인할 것 · 공부·참고용</p>
-        </div>
-      </div>
-      <div class="hours-card">
-        <h3 class="hours-title" id="hoursTitle"></h3>
-        <p class="hours-sub" id="hoursSub"></p>
-        <div id="hoursRows"></div>
-        <div id="hoursSource"></div>
-      </div>
-      <div class="check-card" id="checkList"></div>
     </section>
   </main>
 
@@ -658,40 +546,6 @@
   });
 
   renderTimeline();
-
-  /* ── ③ 체크포인트 ── */
-  var C = D.checklist || {};
-  $("hoursTitle").textContent = C.hoursTitle || "";
-  $("hoursSub").textContent = C.hoursSub || "";
-  $("hoursRows").innerHTML = (C.hours || []).map(function (h) {
-    return '<div class="hours-row"><span class="hours-k">' + esc(h.k) + '</span><span class="hours-v">' + rich(h.v) + "</span></div>";
-  }).join("");
-  $("hoursSource").innerHTML = srcLinks(C.hoursSource ? [C.hoursSource] : []);
-
-  var storeKey = "seungboo_weekend_check_v1";
-  var checked = {};
-  try { checked = JSON.parse(window.localStorage.getItem(storeKey) || "{}") || {}; } catch (e) { checked = {}; }
-
-  $("checkList").innerHTML = (C.groups || []).map(function (g) {
-    return '<div class="check-group">' +
-      '<h3 class="check-g-title"><span class="bar" aria-hidden="true"></span>' + esc(g.title) + "</h3>" +
-      (g.items || []).map(function (it) {
-        var on = !!checked[it.id];
-        return '<label class="check-item' + (on ? " done" : "") + '">' +
-          '<input type="checkbox" data-id="' + esc(it.id) + '"' + (on ? " checked" : "") + ">" +
-          '<span class="check-text">' + rich(it.text) + "</span></label>";
-      }).join("") + "</div>";
-  }).join("");
-
-  $("checkList").addEventListener("change", function (e) {
-    var cb = e.target.closest ? e.target.closest('input[type="checkbox"]') : null;
-    if (!cb) { return; }
-    var id = cb.getAttribute("data-id");
-    if (cb.checked) { checked[id] = true; } else { delete checked[id]; }
-    var item = cb.closest(".check-item");
-    if (item) { item.classList.toggle("done", cb.checked); }
-    try { window.localStorage.setItem(storeKey, JSON.stringify(checked)); } catch (e2) {}
-  });
 })();
 </script>
 </body>
