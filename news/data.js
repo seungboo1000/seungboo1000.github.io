@@ -7,23 +7,23 @@
  * - updated: ISO 8601 (+09:00) — 화면의 "마지막 업데이트 (KST)"에 표시됩니다.
  * - items[].cat: categories의 id 중 하나 (mideast / oil / coin / politics)
  * - 텍스트 안의 **굵게** 는 진한 글씨로 렌더링됩니다. (HTML 태그는 넣지 마세요)
- * - 최종 확인: 2027-01-02 17:48 KST
+ * - 최종 확인: 2027-01-02 18:19 KST
  * ============================================================ */
 window.WEEKEND_NEWS = {
-  updated: "2027-01-02T17:48:00+09:00",
+  updated: "2027-01-02T18:19:00+09:00",
 
   /* ① 지금 제일 큰 이슈 — 카드 1~2개 */
   summary: [
     {
       tag: "① 핵심",
       lead: true,
-      stamp: "1/2 17:48 KST 기준",
+      stamp: "1/2 18:19 KST 기준",
       title: "미·이스라엘 공습 재개…이란 28개 주 피격",
       points: [
-        "**24시간 추가 공습** 합의·**핵시설 대피령**",
-        "이란, IAEA에 **\"포르도 외부 방사능 정상\"** 공식 통보",
+        "이스라엘군 **\"모즈타바 겨냥 공습…결과 평가 중\"**",
+        "미 **핵항모 2척(루즈벨트·부시)** 토마호크 발사",
         "**샤잔드 석유화학·구리·티타늄 시설** 연쇄 피격",
-        "페제시키안 **\"파괴적 대응\"**·두바이 **1명 사망**"
+        "이란, IAEA에 **\"포르도 외부 방사능 정상\"** 통보"
       ],
       links: [
         { label: "연합뉴스 1/2 14:08 (종합)", url: "https://www.yna.co.kr/view/AKR20270102046300079" },
@@ -33,7 +33,7 @@ window.WEEKEND_NEWS = {
     {
       tag: "② 시장",
       lead: false,
-      stamp: "1/2 17:48 KST 기준",
+      stamp: "1/2 18:19 KST 기준",
       title: "IRGC 유조선 금지…휘발유 최고가 재검토",
       points: [
         "산업부 **\"1월 물량 정상…최고가 재도입 검토\"**",
@@ -240,6 +240,18 @@ window.WEEKEND_NEWS = {
       ]
     },
     {
+      id: "t32",
+      date: "2027-01-02",
+      time: "18:02",
+      cat: "mideast",
+      title: "이스라엘군 \"모즈타바 겨냥 공습\" 공식 확인…미 항모 2척 참전",
+      body: "이스라엘군 대변인 에피 데프린 준장이 TV 발표로 **이란 동부 마슈하드에서 최고지도자 모즈타바 하메네이를 겨냥해 공습**했다고 공식 확인하며 **\"공습 결과를 아직 평가하고 있다\"**고 밝혔습니다(이란 측 생사 미확인). 한편 미 중부사령부(CENTCOM)는 **USS 시어도어 루즈벨트·USS 조지 H.W. 부시 핵항모 2개 전단**이 전투기와 토마호크 순항미사일을 발사했다고 영상을 공개했습니다.",
+      links: [
+        { label: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20270102063800009" },
+        { label: "DVIDS (CENTCOM)", url: "https://www.dvidshub.net/video/1034787/us-navy-launches-fighter-jets-and-tlams-during-resumption-operation-epic-fury" }
+      ]
+    },
+    {
       id: "t31",
       date: "2027-01-02",
       time: "17:35",
@@ -371,17 +383,6 @@ window.WEEKEND_NEWS = {
       links: [
         { label: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20270102047500079" },
         { label: "Iran International", url: "https://www.iranintl.com/en/liveblog/202612267802" }
-      ]
-    },
-    {
-      id: "t19",
-      date: "2027-01-02",
-      time: "14:08",
-      cat: "mideast",
-      title: "이란 27개 주 피격·바레인·카타르 방공망 가동·에미레이트 중단",
-      body: "이란 적신월사는 전체 31개 주 중 **최소 27개 주가 공격받았다**고 밝혔고, **바레인(미 5함대 주둔)·카타르**도 방공망 가동과 요격을 공식 확인했습니다. **에미레이트 항공**은 두바이 출발 전 항공편 체크인을 일시 중단했습니다. 타스님 통신은 **알리 바게리 카니** 전 핵협상 수석대표 사망을 보도했으나 당국 공식 확인은 아직입니다.",
-      links: [
-        { label: "연합뉴스", url: "https://www.yna.co.kr/view/AKR20270102046300079" }
       ]
     },
     {
