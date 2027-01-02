@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101e30">
+<title>주말·장외 속보판 | 김승관멘토</title>
+<style>
+  :root {
+    --navy: #101e30;
+    --navy-2: #1d3554;
+    --gold: #d4ae54;
+    --gold-soft: #f5ecd2;
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #16202e;
+    --muted: #5b6676;
+    --line: #e4e0d6;
+    --link: #1c4fc4;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { word-break: keep-all; overflow-wrap: anywhere; }
+  a { color: inherit; }
+
+  /* ── 상단 이동 탭 (sticky) ── */
+  .quick-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0c1727;
+    border-bottom: 1.5px solid rgba(212, 174, 84, 0.35);
+    padding: 8px 12px;
+  }
+  .quick-nav-inner {
+    max-width: 688px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.18fr;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .quick-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 6px;
+    border-radius: 10px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .quick-nav a:active { background: rgba(255, 255, 255, 0.12); }
+  .quick-nav a.on {
+    background: var(--gold);
+    color: #0c1727;
+    box-shadow: 0 3px 10px rgba(212, 174, 84, 0.3);
+  }
+  @media (max-width: 360px) {
+    .quick-nav a { font-size: 14.5px; }
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* ── 헤더 (승부노트와 동일 계열) ── */
+  header.hero {
+    background: linear-gradient(155deg, #101e30 0%, #1d3554 100%);
+    color: #fff;
+    padding: 18px 18px 0;
+    border-radius: 0 0 26px 26px;
+    margin: 0 -16px 18px;
+    box-shadow: 0 10px 24px rgba(16, 30, 48, 0.16);
+    overflow: hidden;
+  }
+  .hdr-inner {
+    max-width: 688px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hdr-text { padding-bottom: 18px; min-width: 0; }
+  .brand-line {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+  .meta-date {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #c8d3e2;
+  }
+  .hero-photo {
+    position: relative;
+    z-index: 1;
+    width: 112px;
+    height: 132px;
+    object-fit: cover;
+    object-position: top center;
+    flex-shrink: 0;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.4));
+  }
+  @media (max-width: 440px) {
+    .brand-line { font-size: 13px; }
+    h1 { font-size: 23px; }
+    .hero-photo { width: 98px; height: 116px; }
+  }
+
+  /* ── 섹션 공통 ── */
+  section { margin-bottom: 28px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 2px 12px;
+  }
+  .sec-num {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: 0 4px 10px rgba(16, 30, 48, 0.18);
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -0.03em;
+    line-height: 1.22;
+  }
+  .sec-sub {
+    margin: 4px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .updated-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #4a3a12;
+    line-height: 1.35;
+  }
+  .updated-bar .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c4322b;
+    flex-shrink: 0;
+  }
+  .updated-bar b { font-weight: 900; color: #2a1e05; }
+
+  /* ── ① 요약 카드 ── */
+  .sum-card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    padding: 16px 16px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 12px rgba(16, 30, 48, 0.06);
+  }
+  .sum-card.lead {
+    border-color: var(--gold);
+    box-shadow: 0 6px 18px rgba(16, 30, 48, 0.09);
+  }
+  .sum-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .sum-tag {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .sum-card.lead .sum-tag { background: #c4322b; }
+  .sum-stamp { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .sum-title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+  }
+  .sum-list { margin: 0; padding: 0; list-style: none; }
+  .sum-list li {
+    position: relative;
+    padding-left: 17px;
+    font-size: 18px;
+    line-height: 1.56;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .sum-list li:last-child { margin-bottom: 0; }
+  .sum-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* ── 출처 링크 ── */
+  .src-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .src-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 42px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #faf8f3;
+    color: var(--link);
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .src-link:active { background: #eef2fb; }
+  .src-link .arr { font-size: 13px; }
+
+  /* ── ② 필터 탭 ── */
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 2px 10px;
+    margin: 0 -2px 2px;
+  }
+  .filter-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 46px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 2px solid #d8d2c4;
+    background: #fff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab-btn .cnt {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(16, 30, 48, 0.2);
+  }
+  .tab-btn.active .cnt { color: #f3d67d; }
+  .list-info {
+    margin: 0 2px 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* ── ② 타임라인 카드 ── */
+  .tl-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-left: 5px solid var(--navy);
+    border-radius: 18px;
+    padding: 14px 15px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 10px rgba(16, 30, 48, 0.05);
+  }
+  .tl-card[data-cat="mideast"] { border-left-color: #c4322b; }
+  .tl-card[data-cat="oil"] { border-left-color: #c98a12; }
+  .tl-card[data-cat="coin"] { border-left-color: #1c64d9; }
+  .tl-card[data-cat="politics"] { border-left-color: #5b21b6; }
+  .tl-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+  }
+  .tl-time {
+    font-size: 16.5px;
+    font-weight: 900;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .cat-tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .cat-mideast { background: #fdeceb; color: #a4261f; }
+  .cat-oil { background: #fdf1d8; color: #7c4a05; }
+  .cat-coin { background: #e6eefc; color: #1743a8; }
+  .cat-politics { background: #efe9fb; color: #4c1d95; }
+  .tl-title {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.32;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+  .tl-body {
+    margin: 0 0 8px;
+    font-size: 18px;
+    line-height: 1.56;
+    font-weight: 600;
+    color: #263243;
+  }
+  .sum-list b, .tl-body b, .check-text b, .hours-v b { font-weight: 800; color: var(--navy); }
+  .hours-v b { color: #fff; }
+  .hours-v em { font-style: normal; color: #f3d67d; }
+  .empty {
+    text-align: center;
+    padding: 26px 10px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* ── ③ 개장 시간 카드 ── */
+  .hours-card {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 20px;
+    padding: 16px 16px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 22px rgba(16, 30, 48, 0.18);
+  }
+  .hours-title {
+    margin: 0 0 2px;
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -0.02em;
+  }
+  .hours-sub {
+    margin: 0 0 10px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #cbd5e1;
+    line-height: 1.4;
+  }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+  }
+  .hours-row:first-child { border-top: 0; }
+  .hours-k { font-size: 16px; font-weight: 700; color: #dbe4ef; white-space: nowrap; }
+  .hours-v { font-size: 17px; font-weight: 800; color: #fff; text-align: right; }
+  .hours-card .src-link {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.24);
+    color: #f3d67d;
+  }
+
+  /* ── ③ 체크리스트 ── */
+  .check-card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 4px 14px 6px;
+    box-shadow: 0 3px 12px rgba(16, 30, 48, 0.05);
+  }
+  .check-group { padding-bottom: 2px; }
+  .check-g-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 2px;
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+  .check-g-title .bar {
+    width: 5px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 0;
+    border-top: 1px solid #f0ece3;
+    cursor: pointer;
+    min-height: 48px;
+  }
+  .check-item input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin: 1px 0 0;
+    accent-color: #c9a13f;
+    cursor: pointer;
+  }
+  .check-text {
+    font-size: 17.5px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .check-item.done .check-text { color: #8a94a3; text-decoration: line-through; }
+
+  .notice {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 18px;
+  }
+
+  @media (max-width: 380px) {
+    .sum-list li, .tl-body, .check-text { font-size: 17px; }
+    .sum-title { font-size: 20.5px; }
+    .tl-title { font-size: 19.5px; }
+    .sec-head h2 { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="quick-nav" aria-label="페이지 이동">
+  <div class="quick-nav-inner">
+    <a href="../">승부노트</a>
+    <a href="../calc/">분할매수</a>
+    <a href="./" class="on" aria-current="page">주말 속보</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hdr-inner">
+      <div class="hdr-text">
+        <div class="brand-line">OBS 주식학교 · 승부시점 김승관멘토</div>
+        <h1>주말·장외 속보판</h1>
+        <div class="meta-date" id="metaDate">업데이트 확인 중...</div>
+      </div>
+      <img src="../mentor.png" alt="김승관 멘토" class="hero-photo">
+    </div>
+  </header>
+
+  <main>
+    <!-- ① 지금 제일 큰 이슈 -->
+    <section id="summary" aria-labelledby="summaryTitle">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">1</span>
+        <div>
+          <h2 id="summaryTitle">지금 제일 큰 이슈</h2>
+          <p class="sec-sub">핵심만 한눈에 요약</p>
+        </div>
+      </div>
+      <div class="updated-bar">
+        <span class="dot" aria-hidden="true"></span>
+        <span>마지막 업데이트 <b id="updatedAt">확인 중...</b></span>
+      </div>
+      <div id="summaryCards"></div>
+    </section>
+
+    <!-- ② 시간순 핵심 속보 -->
+    <section id="timeline" aria-labelledby="timelineTitle">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">2</span>
+        <div>
+          <h2 id="timelineTitle">시간순 핵심 속보</h2>
+          <p class="sec-sub">최신 시각이 위 · 분류 탭으로 골라 보기</p>
+        </div>
+      </div>
+      <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="속보 분류"></div>
+      <div class="list-info" id="listInfo" aria-live="polite"></div>
+      <div id="timelineList"></div>
+      <div id="emptyMsg" class="empty" hidden>해당 분류의 속보가 없습니다.</div>
+    </section>
+
+    <!-- ③ 월요일(1/4) 장 시작 체크포인트 -->
+    <section id="checklist" aria-labelledby="checklistTitle">
+      <div class="sec-head">
+        <span class="sec-num" aria-hidden="true">3</span>
+        <div>
+          <h2 id="checklistTitle">월요일(1/4) 장 시작 체크포인트</h2>
+          <p class="sec-sub">개장 전에 확인할 것 · 공부·참고용</p>
+        </div>
+      </div>
+      <div class="hours-card">
+        <h3 class="hours-title" id="hoursTitle"></h3>
+        <p class="hours-sub" id="hoursSub"></p>
+        <div id="hoursRows"></div>
+        <div id="hoursSource"></div>
+      </div>
+      <div class="check-card" id="checkList"></div>
+    </section>
+  </main>
+
+  <div class="notice">
+    보도된 내용을 정리한 공부·참고용 브리핑입니다.<br>
+    투자 권유·매수·매도 추천이 아니며, 수치는 보도 시점 기준입니다.
+  </div>
+</div>
+
+<script src="./data.js"></script>
+<script>
+(function () {
+  var D = window.WEEKEND_NEWS;
+  if (!D) { return; }
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // **굵게** → <b>
+  function rich(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  }
+
+  var WEEK = { Sun: "일", Mon: "월", Tue: "화", Wed: "수", Thu: "목", Fri: "금", Sat: "토" };
+
+  function kstParts(iso) {
+    var dt = new Date(iso);
+    var f = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", year: "numeric", month: "numeric", day: "numeric",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    });
+    var o = {};
+    f.formatToParts(dt).forEach(function (p) { o[p.type] = p.value; });
+    var wk = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", weekday: "short" }).format(dt);
+    o.weekday = WEEK[wk] || "";
+    return o;
+  }
+
+  function fmtKST(iso) {
+    var p = kstParts(iso);
+    return p.year + ". " + Number(p.month) + ". " + Number(p.day) + ". (" + p.weekday + ") " + p.hour + ":" + p.minute + " KST";
+  }
+
+  function timeLabel(it) {
+    var parts = it.date.split("-");
+    var m = Number(parts[1]), d = Number(parts[2]);
+    return m + "/" + d + (it.time ? " " + it.time : " 마감");
+  }
+
+  function srcLinks(links) {
+    if (!links || !links.length) { return ""; }
+    return '<div class="src-links">' + links.map(function (l) {
+      return '<a class="src-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">출처 · ' +
+        esc(l.label) + ' <span class="arr" aria-hidden="true">↗</span></a>';
+    }).join("") + "</div>";
+  }
+
+  /* ── ① 요약 ── */
+  var updatedText = fmtKST(D.updated);
+  $("metaDate").textContent = "마지막 업데이트 " + updatedText;
+  $("updatedAt").textContent = updatedText;
+
+  $("summaryCards").innerHTML = (D.summary || []).map(function (c) {
+    return '<article class="sum-card' + (c.lead ? " lead" : "") + '">' +
+      '<div class="sum-top"><span class="sum-tag">' + esc(c.tag) + '</span>' +
+      '<span class="sum-stamp">' + esc(c.stamp || "") + '</span></div>' +
+      '<h3 class="sum-title">' + rich(c.title) + '</h3>' +
+      '<ul class="sum-list">' + (c.points || []).map(function (p) {
+        return "<li>" + rich(p) + "</li>";
+      }).join("") + "</ul>" +
+      srcLinks(c.links) +
+      "</article>";
+  }).join("");
+
+  /* ── ② 타임라인 ── */
+  var activeCat = "all";
+  var counts = {};
+  (D.items || []).forEach(function (it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
+  function catLabel(id) {
+    var found = (D.categories || []).filter(function (c) { return c.id === id; })[0];
+    return found ? found.label : id;
+  }
+
+  $("filterTabs").innerHTML = (D.categories || []).map(function (c) {
+    var n = c.id === "all" ? (D.items || []).length : (counts[c.id] || 0);
+    var on = c.id === activeCat;
+    return '<button class="tab-btn' + (on ? " active" : "") + '" type="button" role="tab" aria-selected="' + (on ? "true" : "false") +
+      '" data-cat="' + esc(c.id) + '">' + esc(c.label) + ' <span class="cnt">' + n + "</span></button>";
+  }).join("");
+
+  function renderTimeline() {
+    var list = (D.items || []).filter(function (it) {
+      return activeCat === "all" || it.cat === activeCat;
+    }).slice().sort(function (a, b) {
+      var ka = a.date + "T" + (a.time || "00:00");
+      var kb = b.date + "T" + (b.time || "00:00");
+      if (ka === kb) { return String(b.id).localeCompare(String(a.id)); }
+      return kb.localeCompare(ka);
+    });
+
+    $("timelineList").innerHTML = list.map(function (it) {
+      return '<article class="tl-card" data-cat="' + esc(it.cat) + '">' +
+        '<div class="tl-head"><span class="tl-time">' + esc(timeLabel(it)) + '</span>' +
+        '<span class="cat-tag cat-' + esc(it.cat) + '">' + esc(catLabel(it.cat)) + '</span></div>' +
+        '<h3 class="tl-title">' + rich(it.title) + '</h3>' +
+        '<p class="tl-body">' + rich(it.body) + '</p>' +
+        srcLinks(it.links) +
+        "</article>";
+    }).join("");
+
+    $("emptyMsg").hidden = list.length > 0;
+    $("listInfo").textContent = (activeCat === "all" ? "전체 " : catLabel(activeCat) + " ") + list.length + "건 · 최신 시각이 위에 표시됩니다";
+  }
+
+  $("filterTabs").addEventListener("click", function (e) {
+    var btn = e.target.closest(".tab-btn");
+    if (!btn) { return; }
+    activeCat = btn.getAttribute("data-cat");
+    Array.prototype.forEach.call($("filterTabs").children, function (b) {
+      var on = b.getAttribute("data-cat") === activeCat;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    renderTimeline();
+  });
+
+  renderTimeline();
+
+  /* ── ③ 체크포인트 ── */
+  var C = D.checklist || {};
+  $("hoursTitle").textContent = C.hoursTitle || "";
+  $("hoursSub").textContent = C.hoursSub || "";
+  $("hoursRows").innerHTML = (C.hours || []).map(function (h) {
+    return '<div class="hours-row"><span class="hours-k">' + esc(h.k) + '</span><span class="hours-v">' + rich(h.v) + "</span></div>";
+  }).join("");
+  $("hoursSource").innerHTML = srcLinks(C.hoursSource ? [C.hoursSource] : []);
+
+  var storeKey = "seungboo_weekend_check_v1";
+  var checked = {};
+  try { checked = JSON.parse(window.localStorage.getItem(storeKey) || "{}") || {}; } catch (e) { checked = {}; }
+
+  $("checkList").innerHTML = (C.groups || []).map(function (g) {
+    return '<div class="check-group">' +
+      '<h3 class="check-g-title"><span class="bar" aria-hidden="true"></span>' + esc(g.title) + "</h3>" +
+      (g.items || []).map(function (it) {
+        var on = !!checked[it.id];
+        return '<label class="check-item' + (on ? " done" : "") + '">' +
+          '<input type="checkbox" data-id="' + esc(it.id) + '"' + (on ? " checked" : "") + ">" +
+          '<span class="check-text">' + rich(it.text) + "</span></label>";
+      }).join("") + "</div>";
+  }).join("");
+
+  $("checkList").addEventListener("change", function (e) {
+    var cb = e.target.closest ? e.target.closest('input[type="checkbox"]') : null;
+    if (!cb) { return; }
+    var id = cb.getAttribute("data-id");
+    if (cb.checked) { checked[id] = true; } else { delete checked[id]; }
+    var item = cb.closest(".check-item");
+    if (item) { item.classList.toggle("done", cb.checked); }
+    try { window.localStorage.setItem(storeKey, JSON.stringify(checked)); } catch (e2) {}
+  });
+})();
+</script>
+</body>
+</html>
