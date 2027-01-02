@@ -7,22 +7,22 @@
  * - updated: ISO 8601 (+09:00) — 화면의 "마지막 업데이트 (KST)"에 표시됩니다.
  * - items[].cat: categories의 id 중 하나 (mideast / oil / coin / politics)
  * - 텍스트 안의 **굵게** 는 진한 글씨로 렌더링됩니다. (HTML 태그는 넣지 마세요)
- * - 최종 확인: 2027-01-02 15:18 KST
+ * - 최종 확인: 2027-01-02 15:48 KST
  * ============================================================ */
 window.WEEKEND_NEWS = {
-  updated: "2027-01-02T15:18:00+09:00",
+  updated: "2027-01-02T15:48:00+09:00",
 
   /* ① 지금 제일 큰 이슈 — 카드 1~2개 */
   summary: [
     {
       tag: "① 핵심",
       lead: true,
-      stamp: "1/2 15:18 KST 기준",
+      stamp: "1/2 15:48 KST 기준",
       title: "미·이스라엘 공습 재개…이란 27개 주 피격",
       points: [
         "**27개 주 피격**·**포르도 핵시설** 공격(IAEA 문의)",
         "트럼프 **\"오래 계속\"**·**곡괭이산 타격** 가능성",
-        "두바이 **요격 파편 1명 사망**·에미레이트 중단",
+        "두바이 **요격 파편 1명 사망**·이라크 **10명 사망**",
         "이란, **유엔 안보리 긴급회의** 소집 요청"
       ],
       links: [
@@ -33,13 +33,13 @@ window.WEEKEND_NEWS = {
     {
       tag: "② 시장",
       lead: false,
-      stamp: "1/2 15:18 KST 기준",
+      stamp: "1/2 15:48 KST 기준",
       title: "IRGC, 유조선 접안 금지…유가·코인 긴장",
       points: [
         "IRGC, **유조선 접안 금지**…위반 땐 공격 표적",
         "**브렌트 $90.33**·WTI $80.87 마감",
         "비트코인 **$47,000선**(-4%대)…청산 $3.05억",
-        "산업부 오후 **원유 비상수급 점검회의**"
+        "정부 **긴급 경제점검회의**·원유 비상수급 회의"
       ],
       links: [
         { label: "연합뉴스 1/2 14:28 (IRGC)", url: "https://www.yna.co.kr/view/AKR20270102047500079" },
@@ -237,6 +237,28 @@ window.WEEKEND_NEWS = {
       body: "미 중부사령부(CENTCOM)가 영상과 함께 **'장대한 분노' 작전 재개 첫 시간**에 호르무즈 해협 상선과 주변국을 위협해 온 IRGC 거점 섬에 **GBU-43(MOAB, 모든 폭탄의 어머니)**를 투하했다고 공식 확인했습니다.",
       links: [
         { label: "ABC News", url: "https://abcnews.com/International/live-updates/iran-live-updates-bulk-carrier-hit-projectile-strait/?id=139085063" }
+      ]
+    },
+    {
+      id: "t23",
+      date: "2027-01-02",
+      time: "15:23",
+      cat: "coin",
+      title: "정부, 긴급 경제상황점검회의 소집",
+      body: "재정경제부가 권대영 1차관 주재로 **긴급경제상황점검회의**를 소집했습니다. 중동 정세 악화에 따른 **국제유가·금융·외환시장 동향**과 국내 물가·수출입 영향을 점검하고 대응 방안을 논의합니다. 산업부도 오후 원유 비상수급점검회의를 엽니다.",
+      links: [
+        { label: "파이낸셜뉴스", url: "https://www.fnnews.com/news/202701021523020659" }
+      ]
+    },
+    {
+      id: "t24",
+      date: "2027-01-02",
+      time: "15:30",
+      cat: "mideast",
+      title: "이라크 민병대 10명 사망…사우디·두바이 피해 확산",
+      body: "이란과 연계된 이라크 인민동원군(PMF)을 겨냥한 공습으로 **최소 10명이 숨지고 10명이 다쳤다**고 AFP가 보도했습니다. 이란 파르스주에서도 **최소 13명 사망·20여 명 부상**이 보고됐고, 반다르아바스에서는 영아를 포함해 4명이 숨졌습니다.",
+      links: [
+        { label: "SBS News (AFP)", url: "https://www.sbs.com.au/news/live-blog/live-us-and-israel-launch-joint-strikes-on-iran-as-explosions-rock-tehran/g8eagisvu" }
       ]
     },
     {
